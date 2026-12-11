@@ -9,21 +9,24 @@ package com.smartdroides.main;
  * @author matt
  */
 public abstract class Android {
-    
+
     enum EstadoBateria {
         BAIXA,
         CAREGADO
     }
+
     enum EstadoIntegridade {
         OPERACIONAL,
         ATENCAO,
         CRITICO,
         DESATIVADO
     }
+
     enum EstadoLubrificacao {
         RESSECADO,
         LUBRIFICADO
     }
+
     enum EstadoEstabilidade {
         ESTAVEL,
         INSTAVEL
@@ -60,32 +63,59 @@ public abstract class Android {
             integridade = (bateria + lubrificacao + estabilidade) / 3;
         }
     }
-    
+
     private void atualizarEstados() {
-        if(integridade > 70)
+        if (integridade > 70) {
             eIntegridade = EstadoIntegridade.OPERACIONAL;
-        else if (integridade >= 40 && integridade <=70)
+        } else if (integridade >= 40 && integridade <= 70) {
             eIntegridade = EstadoIntegridade.ATENCAO;
-        else if (integridade > 0 && integridade < 40)
+        } else if (integridade > 0 && integridade < 40) {
             eIntegridade = EstadoIntegridade.CRITICO;
-        else if (integridade == 0)
+        } else if (integridade == 0) {
             eIntegridade = EstadoIntegridade.DESATIVADO;
-        
-        if (bateria >= 50)
+        }
+
+        if (bateria >= 50) {
             eBateria = EstadoBateria.CAREGADO;
-        else if (bateria < 50)
+        } else if (bateria < 50) {
             eBateria = EstadoBateria.BAIXA;
-        
-        if(lubrificacao >=50)
+        }
+
+        if (lubrificacao >= 50) {
             eLubrificacao = EstadoLubrificacao.LUBRIFICADO;
-        else if(lubrificacao < 50)
+        } else if (lubrificacao < 50) {
             eLubrificacao = EstadoLubrificacao.RESSECADO;
-        
-        if (estabilidade >= 50)
+        }
+
+        if (estabilidade >= 50) {
             eEstabilidade = EstadoEstabilidade.ESTAVEL;
-        else if (estabilidade < 50)
+        } else if (estabilidade < 50) {
             eEstabilidade = EstadoEstabilidade.INSTAVEL;
+        }
     }
-    
-    
+
+    public void exibirEstadoAtual() {
+        atualizarEstados();
+        System.out.println("Estados atuais do Android " + nome + ":");
+        System.out.println("Integridade: " + eIntegridade);
+        System.out.println("Bateria: " + eBateria);
+        System.out.println("Lubrificação: " + eLubrificacao);
+        System.out.println("Estabilidade: " + eEstabilidade);
+    }
+
+    public void exibirEstadoBateria() {
+        System.out.println("Bateria: " + eBateria);
+    }
+
+    public void exibirEstadoLubrificacao() {
+        System.out.println("Lubrificação: " + eLubrificacao);
+    }
+
+    public void exibirEstadoIntegridade() {
+        System.out.println("Integridade: " + eIntegridade);
+    }
+
+    public void exibirEstadoEstabilidade() {
+        System.out.println("Estabilidade: " + eEstabilidade);
+    }
 }
