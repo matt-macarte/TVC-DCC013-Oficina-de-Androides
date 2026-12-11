@@ -93,7 +93,7 @@ public abstract class Android {
             eEstabilidade = EstadoEstabilidade.INSTAVEL;
         }
     }
-    
+
     public void exibirInformacoes() {
         System.out.println("Informações atuais do Android " + nome + ":");
         System.out.println("Integridade: " + integridade);
@@ -111,19 +111,95 @@ public abstract class Android {
         System.out.println("Estabilidade: " + eEstabilidade);
     }
 
-    public void exibirEstadoBateria() {
-        System.out.println("Bateria: " + eBateria);
+    // funcoes abstratas
+    protected abstract void atualizarModificadores();
+
+    protected abstract void atualizarFirmware();
+
+    // atividades
+    public final void treinarNoCircuito() {
+        if (integridade > 40 && bateria >= 20 && lubrificacao >= 20) {
+            execTreino();
+            return;
+        }
+
+        if (integridade <= 40) {
+            System.out.println("ERRO: Integridade menor ou igual a 40.");
+        }
+        if (bateria < 20) {
+            System.out.println("ERRO: Bateria menor que 20.");
+        }
+        if (lubrificacao < 20) {
+            System.out.println("ERRO: Lubrificaçao menor que 20.");
+        }
+        System.out.println("Android incapaz de treinar no circuito.");
     }
 
-    public void exibirEstadoLubrificacao() {
-        System.out.println("Lubrificação: " + eLubrificacao);
+    public final void mapearSetor() {
+        if (integridade > 20 && bateria >= 15 && lubrificacao >= 15) {
+            execMapeamento();
+            return;
+        }
+
+        if (integridade <= 20) {
+            System.out.println("ERRO: Integridade menor ou igual a 20.");
+        }
+        if (bateria < 15) {
+            System.out.println("ERRO: Bateria menor que 15.");
+        }
+        if (lubrificacao < 15) {
+            System.out.println("ERRO: Lubrificaçao menor que 15.");
+        }
+
+        System.out.println("Android incapaz de mapear setor.");
     }
 
-    public void exibirEstadoIntegridade() {
-        System.out.println("Integridade: " + eIntegridade);
+    public final void executarDiagnostico() {
+        if (integridade > 20 && bateria >= 50 && lubrificacao >= 50) {
+            execDiagnostico();
+            return;
+        }
+
+        if (integridade <= 20) {
+            System.out.println("ERRO: Integridade menor ou igual a 20.");
+        }
+        if (bateria < 50) {
+            System.out.println("ERRO: Bateria menor que 50.");
+        }
+        if (lubrificacao < 50) {
+            System.out.println("ERRO: Lubrificaçao menor que 50.");
+        }
+
+        System.out.println("Android incapaz de executar diagnostico.");
     }
 
-    public void exibirEstadoEstabilidade() {
-        System.out.println("Estabilidade: " + eEstabilidade);
+    public final void lubrificar(String insumo) {
+        if (integridade > 0 && lubrificacao < 90 && verificarInsumoCompativel(insumo) == true) {
+            execLubrificacao();
+            return;
+        }
+
+        if (integridade == 0) {
+            System.out.println("ERRO: Integridade igual 0.");
+        }
+        if (lubrificacao > 90) {
+            System.out.println("ERRO: Lubrificaçao maior que 90.");
+        }
+        if(verificarInsumoCompativel(insumo) == false){
+            System.out.println("Insumo " + insumo + " incompatível com " + nome);
+        }
+
+        System.out.println("Android incapaz de lubrificar.");
     }
+
+    protected abstract void execTreino();
+
+    protected abstract void execMapeamento();
+
+    protected abstract void execDiagnostico();
+
+    protected abstract void execLubrificacao();
+
+    protected abstract boolean verificarInsumoCompativel(String insumo);
+
 }
