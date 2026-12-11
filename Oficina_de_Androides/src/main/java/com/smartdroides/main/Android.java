@@ -93,6 +93,14 @@ public abstract class Android {
             eEstabilidade = EstadoEstabilidade.INSTAVEL;
         }
     }
+    
+    public void exibirInformacoes() {
+        System.out.println("Informações atuais do Android " + nome + ":");
+        System.out.println("Integridade: " + integridade);
+        System.out.println("Bateria: " + bateria);
+        System.out.println("Lubrificação: " + lubrificacao);
+        System.out.println("Estabilidade: " + estabilidade);
+    }
 
     public void exibirEstadoAtual() {
         atualizarEstados();
