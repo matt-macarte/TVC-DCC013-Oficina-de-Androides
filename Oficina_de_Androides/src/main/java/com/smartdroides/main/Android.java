@@ -9,6 +9,25 @@ package com.smartdroides.main;
  * @author matt
  */
 public abstract class Android {
+    
+    enum EstadoBateria {
+        BAIXA,
+        CAREGADO
+    }
+    enum EstadoIntegridade {
+        OPERACIONAL,
+        ATENCAO,
+        CRITICO,
+        DESATIVADO
+    }
+    enum EstadoLubrificacao {
+        RESSECADO,
+        LUBRIFICADO
+    }
+    enum EstadoEstabilidade {
+        ESTAVEL,
+        INSTAVEL
+    }
 
     private String nome;
     private int idade;
@@ -18,6 +37,10 @@ public abstract class Android {
     private int lubrificacao;
     private int estabilidade;
     private int integridade;
+    private EstadoBateria eBateria;
+    private EstadoLubrificacao eLubrificacao;
+    private EstadoEstabilidade eEstabilidade;
+    private EstadoIntegridade eIntegridade;
 
     public Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
         this.nome = nome;
@@ -38,8 +61,30 @@ public abstract class Android {
         }
     }
     
-    private bool estadoIntegridade(){
+    private void atualizarEstados() {
+        if(integridade > 70)
+            eIntegridade = EstadoIntegridade.OPERACIONAL;
+        else if (integridade >= 40 && integridade <=70)
+            eIntegridade = EstadoIntegridade.ATENCAO;
+        else if (integridade > 0 && integridade < 40)
+            eIntegridade = EstadoIntegridade.CRITICO;
+        else if (integridade == 0)
+            eIntegridade = EstadoIntegridade.DESATIVADO;
         
+        if (bateria >= 50)
+            eBateria = EstadoBateria.CAREGADO;
+        else if (bateria < 50)
+            eBateria = EstadoBateria.BAIXA;
+        
+        if(lubrificacao >=50)
+            eLubrificacao = EstadoLubrificacao.LUBRIFICADO;
+        else if(lubrificacao < 50)
+            eLubrificacao = EstadoLubrificacao.RESSECADO;
+        
+        if (estabilidade >= 50)
+            eEstabilidade = EstadoEstabilidade.ESTAVEL;
+        else if (estabilidade < 50)
+            eEstabilidade = EstadoEstabilidade.INSTAVEL;
     }
     
     
