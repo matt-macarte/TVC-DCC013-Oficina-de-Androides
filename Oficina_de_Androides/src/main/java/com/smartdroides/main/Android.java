@@ -71,6 +71,7 @@ public abstract class Android {
     private EstadoIntegridade eIntegridade;
 
     private Boolean podeCompetir = false;
+    protected Boolean podeCarregar = true;
 
     protected Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao,
             int estabilidade, Map<Atividade, Map<Atributo, Integer>> modificadores, Set<Insumo> insumosCompativeis) {
@@ -138,8 +139,8 @@ public abstract class Android {
     protected void mudarAtributo(Atributo atributo, int valor) {
         switch (atributo) {
             case Atributo.BATERIA -> {
-                if ((bateria += valor) > 100) {
-                    bateria = 100;
+                if ((bateria += valor) >= 100) {
+                    bateria = 99;
                 } else if ((bateria += valor) < 0) {
                     bateria = 0;
                 } else {
@@ -157,8 +158,8 @@ public abstract class Android {
                 }
             }
             case Atributo.LUBRIFICACAO -> {
-                if ((lubrificacao += valor) > 100) {
-                    lubrificacao = 100;
+                if ((lubrificacao += valor) >= 100) {
+                    lubrificacao = 99;
                 } else if ((lubrificacao += valor) < 0) {
                     lubrificacao = 0;
                 } else {
@@ -166,8 +167,8 @@ public abstract class Android {
                 }
             }
             case Atributo.ESTABILIDADE -> {
-                if ((estabilidade += valor) > 100) {
-                    estabilidade = 100;
+                if ((estabilidade += valor) >= 100) {
+                    estabilidade = 99;
                 } else if ((estabilidade += valor) < 0) {
                     estabilidade = 0;
                 } else {
@@ -178,9 +179,12 @@ public abstract class Android {
                 throw new AssertionError(atributo.name());
 
         }
-
+        
+        if(bateria == 0 || lubrificacao == 0 || estabilidade == 0){
+            integridade = 0;
+        }
+        
         atualizarEstados();
-        atualizarFirmware();
     }
 
     // exibicoes
@@ -201,7 +205,7 @@ public abstract class Android {
         System.out.println("Estabilidade: " + eEstabilidade);
     }
 
-    // funcoes abstratas
+    // atualizar nivel
     protected abstract void subirNivel();
 
     private void modificadoresNivel() {
@@ -240,8 +244,9 @@ public abstract class Android {
             mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA)));
             mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO)));
             System.out.println("SUCESSO: " + nome + " treinou no circuito.");
+            
+            podeCarregar = true;
             return;
-
         }
 
         if (integridade <= 40) {
@@ -286,6 +291,7 @@ public abstract class Android {
             mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO)));
             mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE)));
             System.out.println("SUCESSO: " + nome + " executou o diagnóstico.");
+            podeCarregar = true;
             return;
         }
 
@@ -306,6 +312,7 @@ public abstract class Android {
         if (integridade > 0 && lubrificacao < 90 && insumosCompativeis.contains(insumo)) {
             //execLubrificacao();
             System.out.println("SUCESSO: " + nome + " foi lubrificado.");
+            podeCarregar = true;
             return;
         }
 
@@ -335,6 +342,7 @@ public abstract class Android {
             mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.DISPUTAR).get(Atributo.ESTABILIDADE)));
             podeCompetir = false;
             System.out.println("SUCESSO: " + nome + " disputou uma competiçao.");
+            podeCarregar = true;
             return;
         }
 
