@@ -4,6 +4,9 @@
  */
 package com.smartdroides.main;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  *
  * @author matt
@@ -31,6 +34,20 @@ public abstract class Android {
         ESTAVEL,
         INSTAVEL
     }
+    
+    enum Atividade {
+        TREINAR,
+        MAPEAR,
+        DIAGNOSTICAR
+    }
+    enum Atributo {
+        EXPERIENCIA,
+        BATERIA,
+        LUBRIFICACAO,
+        ESTABILIDADE
+    }
+    
+    private Map<Atividade, Map<Atributo,Integer>> modificadores;
 
     private String nome;
     private int idade;
@@ -40,12 +57,13 @@ public abstract class Android {
     private int lubrificacao;
     private int estabilidade;
     private int integridade;
+    
     private EstadoBateria eBateria;
     private EstadoLubrificacao eLubrificacao;
     private EstadoEstabilidade eEstabilidade;
     private EstadoIntegridade eIntegridade;
 
-    public Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+    protected Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade, Map<Atividade, Map<Atributo,Integer>> modificadores) {
         this.nome = nome;
         this.idade = idade;
         this.nivel = nivel;
@@ -54,6 +72,7 @@ public abstract class Android {
         this.lubrificacao = lubrificacao;
         this.estabilidade = estabilidade;
         calcIntegridade();
+        this.modificadores = modificadores;
     }
 
     private void calcIntegridade() {
@@ -117,9 +136,15 @@ public abstract class Android {
     protected abstract void atualizarFirmware();
 
     // atividades
+    
+    
+    
+    
     public final void treinarNoCircuito() {
         if (integridade > 40 && bateria >= 20 && lubrificacao >= 20) {
-            execTreino();
+            experiencia += modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA);
+            bateria -= modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA);
+            lubrificacao -= modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO);
             return;
         }
 
@@ -137,7 +162,10 @@ public abstract class Android {
 
     public final void mapearSetor() {
         if (integridade > 20 && bateria >= 15 && lubrificacao >= 15) {
-            execMapeamento();
+            experiencia += modificadores.get(Atividade.MAPEAR).get(Atributo.EXPERIENCIA);
+            bateria -= modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA);
+            lubrificacao -= modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO);
+            estabilidade -= modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE);
             return;
         }
 
@@ -156,7 +184,9 @@ public abstract class Android {
 
     public final void executarDiagnostico() {
         if (integridade > 20 && bateria >= 50 && lubrificacao >= 50) {
-            execDiagnostico();
+            estabilidade -= modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE);
+            bateria -= modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.BATERIA);
+            lubrificacao -= modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO);
             return;
         }
 
@@ -175,7 +205,7 @@ public abstract class Android {
 
     public final void lubrificar(String insumo) {
         if (integridade > 0 && lubrificacao < 90 && verificarInsumoCompativel(insumo) == true) {
-            execLubrificacao();
+            //execLubrificacao();
             return;
         }
 
@@ -191,15 +221,11 @@ public abstract class Android {
 
         System.out.println("Android incapaz de lubrificar.");
     }
-
-    protected abstract void execTreino();
-
-    protected abstract void execMapeamento();
-
-    protected abstract void execDiagnostico();
-
-    protected abstract void execLubrificacao();
+    
+    
 
     protected abstract boolean verificarInsumoCompativel(String insumo);
+    
+    
 
 }
