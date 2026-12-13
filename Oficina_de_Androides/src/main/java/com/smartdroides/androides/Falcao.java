@@ -18,10 +18,10 @@ public class Falcao extends Android {
 
     public Falcao(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
 
-        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), INSUMOS_COMP);
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), setInsumosCompativeis());
     }
 
-    private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
+    protected static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
         Map<Atividade, Map<Atributo, Integer>> mapa = new HashMap<>();
 
         Map<Atributo, Integer> treinar = new HashMap<>();
@@ -49,7 +49,7 @@ public class Falcao extends Android {
         disputar.put(Atributo.LUBRIFICACAO, -20);
         disputar.put(Atributo.ESTABILIDADE, 10);
         mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
-        
+
         Map<Atributo, Integer> carregar = new HashMap<>();
         carregar.put(Atributo.BATERIA, 30);
         mapa.put(Atividade.CARREGAR, carregar);
@@ -57,11 +57,14 @@ public class Falcao extends Android {
         return mapa;
     }
 
-    private static final Set<Insumo> INSUMOS_COMP = EnumSet.of(
-            Insumo.OLEO_SILICONE,
-            Insumo.LUBRIFICANTE_GRAFITE,
-            Insumo.KIT_MANUTENCAO
-    );
+    protected static Set<Insumo> setInsumosCompativeis() {
+        Set<Insumo> INSUMOS_COMP = EnumSet.of(
+                Insumo.OLEO_SINTETICO,
+                Insumo.OLEO_AVIACAO,
+                Insumo.KIT_MANUTENCAO
+        );
+        return INSUMOS_COMP;
+    }
 
     @Override
     protected void subirNivel() {

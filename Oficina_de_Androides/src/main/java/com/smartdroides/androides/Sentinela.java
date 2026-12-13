@@ -53,8 +53,8 @@ public class Sentinela extends Android {
     }
 
     private static final Set<Insumo> INSUMOS_COMP = EnumSet.of(
-            Insumo.OLEO_SILICONE,
-            Insumo.LUBRIFICANTE_GRAFITE,
+            Insumo.OLEO_SINTETICO,
+            Insumo.GRAXA_LITIO,
             Insumo.KIT_MANUTENCAO
     );
 

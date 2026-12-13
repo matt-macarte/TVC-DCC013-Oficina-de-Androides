@@ -309,9 +309,9 @@ public abstract class Android {
         System.out.println("Android incapaz de executar diagnostico.");
     }
 
-    public final void lubrificar(Insumo insumo) {
+    public final void lubrificar(Insumo insumo, int val) {
         if (integridade > 0 && lubrificacao < 90 && insumosCompativeis.contains(insumo)) {
-            //execLubrificacao();
+            mudarAtributo(Atributo.LUBRIFICACAO, val);
             System.out.println("SUCESSO: " + nome + " foi lubrificado.");
             podeCarregar = true;
             return;

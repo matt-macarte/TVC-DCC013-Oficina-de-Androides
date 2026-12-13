@@ -52,8 +52,8 @@ public class Tita extends Android {
     }
 
     private static final Set<Insumo> INSUMOS_COMP = EnumSet.of(
-            Insumo.OLEO_SILICONE,
-            Insumo.LUBRIFICANTE_GRAFITE,
+            Insumo.GRAXA_LITIO,
+            Insumo.GRAXA_ALTA_PRESSAO,
             Insumo.KIT_MANUTENCAO
     );
 
