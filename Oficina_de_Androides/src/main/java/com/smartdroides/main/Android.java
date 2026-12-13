@@ -52,6 +52,7 @@ public abstract class Android {
         INTEGRIDADE
     }
 
+    private Map<Atividade, Map<Atributo, Integer>> modificadoresBase;
     private Map<Atividade, Map<Atributo, Integer>> modificadores;
     private Set<Insumo> insumosCompativeis;
 
@@ -81,8 +82,18 @@ public abstract class Android {
         this.lubrificacao = lubrificacao;
         this.estabilidade = estabilidade;
         calcIntegridade();
-        this.modificadores = modificadores;
+        this.modificadoresBase = modificadores;
+        this.modificadores = copiarModificadores(modificadores);
         this.insumosCompativeis = insumosCompativeis;
+    }
+
+    private Map<Atividade, Map<Atributo, Integer>> copiarModificadores(
+            Map<Atividade, Map<Atributo, Integer>> origem) {
+        Map<Atividade, Map<Atributo, Integer>> copia = new HashMap<>();
+        for (var entry : origem.entrySet()) {
+            copia.put(entry.getKey(), new HashMap<>(entry.getValue()));
+        }
+        return copia;
     }
 
     private void calcIntegridade() {
@@ -191,9 +202,36 @@ public abstract class Android {
     }
 
     // funcoes abstratas
-    protected abstract void atualizarModificadores();
+    protected abstract void subirNivel();
 
-    protected abstract void atualizarFirmware();
+    private void modificadoresNivel() {
+        int mod = nivel / 10;
+
+        for (var entryAtividade : modificadoresBase.entrySet()) {
+            Atividade atividade = entryAtividade.getKey();
+            Map<Atributo, Integer> mapaBase = entryAtividade.getValue();
+            Map<Atributo, Integer> mapaAtual = modificadores.get(atividade);
+
+            for (var entryAtributo : mapaBase.entrySet()) {
+                Atributo atributo = entryAtributo.getKey();
+                int valorBase = entryAtributo.getValue();
+                int novoValor;
+
+                if (atributo == Atributo.EXPERIENCIA) {
+                    novoValor = Math.max(0, valorBase - mod);
+                } else {
+                    novoValor = valorBase + mod;
+                }
+
+                mapaAtual.put(atributo, novoValor);
+            }
+        }
+    }
+
+    private void atualizarFirmware() {
+        subirNivel();
+        modificadoresNivel();
+    }
 
     // ATIVIDADES
     public final void treinarNoCircuito() {
