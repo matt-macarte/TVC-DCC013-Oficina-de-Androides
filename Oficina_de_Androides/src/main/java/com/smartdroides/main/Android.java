@@ -15,7 +15,7 @@ public abstract class Android {
 
     enum EstadoBateria {
         BAIXA,
-        CAREGADO
+        CARREGADO
     }
 
     enum EstadoIntegridade {
@@ -46,27 +46,28 @@ public abstract class Android {
         EXPERIENCIA,
         BATERIA,
         LUBRIFICACAO,
-        ESTABILIDADE
+        ESTABILIDADE,
+        INTEGRIDADE
     }
 
     private Map<Atividade, Map<Atributo, Integer>> modificadores;
 
-    private String nome;
-    private int idade;
+    private final String nome;
+    private final int idade;
     private int nivel;
     private int experiencia;
     private int bateria;
     private int lubrificacao;
     private int estabilidade;
     private int integridade;
-
+    
     private EstadoBateria eBateria;
     private EstadoLubrificacao eLubrificacao;
     private EstadoEstabilidade eEstabilidade;
     private EstadoIntegridade eIntegridade;
 
     private Boolean podeCompetir = false;
-
+    
     protected Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade, Map<Atividade, Map<Atributo, Integer>> modificadores) {
         this.nome = nome;
         this.idade = idade;
@@ -99,7 +100,7 @@ public abstract class Android {
         }
 
         if (bateria >= 50) {
-            eBateria = EstadoBateria.CAREGADO;
+            eBateria = EstadoBateria.CARREGADO;
         } else if (bateria < 50) {
             eBateria = EstadoBateria.BAIXA;
         }
@@ -117,6 +118,56 @@ public abstract class Android {
         }
     }
 
+    // modificacoes
+    protected void mudarAtributo(Atributo atributo, int valor) {
+        switch (atributo) {
+            case Atributo.BATERIA -> {
+                if ((bateria += valor) > 100) {
+                    bateria = 100;
+                } else if ((bateria += valor) < 0) {
+                    bateria = 0;
+                } else {
+                    bateria += valor;
+                }
+            }
+            case Atributo.EXPERIENCIA -> {
+                if (valor <= 0){
+                    break;
+                }
+                else if ((experiencia += valor) > 100) {
+                    experiencia = experiencia + valor - 100;
+                    atualizarFirmware();
+                } else {
+                    experiencia += valor;
+                }
+            }
+            case Atributo.LUBRIFICACAO -> {
+                if ((lubrificacao += valor) > 100) {
+                    lubrificacao = 100;
+                } else if ((lubrificacao += valor) < 0) {
+                    lubrificacao = 0;
+                } else {
+                    lubrificacao += valor;
+                }
+            }
+            case Atributo.ESTABILIDADE -> {
+                if ((estabilidade += valor) > 100) {
+                    estabilidade = 100;
+                } else if ((estabilidade += valor) < 0) {
+                    estabilidade = 0;
+                } else {
+                    bateria += valor;
+                }
+            }
+            default -> throw new AssertionError(atributo.name());
+
+        }
+        
+        atualizarEstados();
+        atualizarFirmware();
+    }
+
+    // exibicoes
     public void exibirInformacoes() {
         System.out.println("Informações atuais do Android " + nome + ":");
         System.out.println("Integridade: " + integridade);
@@ -139,14 +190,15 @@ public abstract class Android {
 
     protected abstract void atualizarFirmware();
 
-    // atividades
+    // ATIVIDADES
     public final void treinarNoCircuito() {
         if (integridade > 40 && bateria >= 20 && lubrificacao >= 20) {
-            experiencia += modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA);
-            bateria -= modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA);
-            lubrificacao -= modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO);
+            mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA)));
+            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO)));
             System.out.println("SUCESSO: " + nome + " treinou no circuito.");
             return;
+            
         }
 
         if (integridade <= 40) {
@@ -163,10 +215,11 @@ public abstract class Android {
 
     public final void mapearSetor() {
         if (integridade > 20 && bateria >= 15 && lubrificacao >= 15) {
-            experiencia += modificadores.get(Atividade.MAPEAR).get(Atributo.EXPERIENCIA);
-            bateria -= modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA);
-            lubrificacao -= modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO);
-            estabilidade -= modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE);
+            mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.MAPEAR).get(Atributo.EXPERIENCIA)));
+            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO)));
+            mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE)));
+            
             System.out.println("SUCESSO: " + nome + " mapeou o setor.");
             return;
         }
@@ -186,9 +239,9 @@ public abstract class Android {
 
     public final void executarDiagnostico() {
         if (integridade > 20 && bateria >= 50 && lubrificacao >= 50) {
-            estabilidade -= modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE);
-            bateria -= modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.BATERIA);
-            lubrificacao -= modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO);
+            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO)));
+            mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE)));
             System.out.println("SUCESSO: " + nome + " executou o diagnóstico.");
             return;
         }
@@ -233,10 +286,10 @@ public abstract class Android {
         }
 
         if (integridade > 40 && bateria >= 50 && lubrificacao >= 50) {
-            experiencia += modificadores.get(Atividade.DISPUTAR).get(Atributo.EXPERIENCIA);
-            bateria -= modificadores.get(Atividade.DISPUTAR).get(Atributo.BATERIA);
-            lubrificacao -= modificadores.get(Atividade.DISPUTAR).get(Atributo.LUBRIFICACAO);
-            estabilidade -= modificadores.get(Atividade.DISPUTAR).get(Atributo.ESTABILIDADE);
+            mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.DISPUTAR).get(Atributo.EXPERIENCIA)));
+            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.DISPUTAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.DISPUTAR).get(Atributo.LUBRIFICACAO)));
+            mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.DISPUTAR).get(Atributo.ESTABILIDADE)));
             podeCompetir = false;
             System.out.println("SUCESSO: " + nome + " disputou uma competiçao.");
             return;
