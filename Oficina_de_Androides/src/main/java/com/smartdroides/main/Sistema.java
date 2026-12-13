@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.smartdroides.main;
 
 import java.util.Scanner;
@@ -14,7 +10,7 @@ public class Sistema {
 
     public static void main(String[] args) {
 
-       Scanner leitor = new Scanner(System.in);
+        Scanner leitor = new Scanner(System.in);
         Oficina oficina = new Oficina();
 
         int opcao;
@@ -44,88 +40,94 @@ public class Sistema {
             System.out.print("\nDigite uma opção: ");
 
             while (!leitor.hasNextInt()) {
-                leitor.next(); // descarta o que não é número
-                System.out.print("Digite um número: ");
+                leitor.nextLine(); // descarta a linha inválida
+                System.out.print("Entrada inválida! Digite um número: ");
             }
             opcao = leitor.nextInt();
+            leitor.nextLine(); // consome o Enter que sobrou
 
-            switch (opcao) {
+            try {
+                switch (opcao) {
 
-                case 1:
-                    oficina.cadastrarAndroide();
-                    break;
+                    case 1:
+                        oficina.cadastrarAndroide();
+                        break;
 
-                case 2:
-                    oficina.listarAndroides();
-                    break;
+                    case 2:
+                        oficina.listarAndroides();
+                        break;
 
-                case 3:
-                    oficina.removerAndroide();
-                    break;
+                    case 3:
+                        oficina.removerAndroide();
+                        break;
 
-                case 4:
-                 oficina.exibirInformacoes();
-                    break;
+                    case 4:
+                        oficina.exibirInformacoes();
+                        break;
 
-                case 5:
-                  oficina.exibirEstadoAtual();
-                    break;
+                    case 5:
+                        oficina.exibirEstadoAtual();
+                        break;
 
-                case 6:
-                    oficina.treinarNoCircuito();
-                  break;
+                    case 6:
+                        oficina.treinarNoCircuito();
+                        break;
 
-                case 7:
-                    oficina.mapearSetor();
-                    break;
+                    case 7:
+                        oficina.mapearSetor();
+                        break;
 
-                case 8:
-                   oficina.executarDiagnostico();
-                    break;
+                    case 8:
+                        oficina.executarDiagnostico();
+                        break;
 
-                case 9:
-                    oficina.lubrificar();
-                    break;
+                    case 9:
+                        oficina.lubrificar();
+                        break;
 
-                case 10:
-                    oficina.recarregar();
-                    break;
+                    case 10:
+                        oficina.recarregar();
+                        break;
 
-                case 11:
-                    oficina.disputarCompeticao();
-                    break;
+                    case 11:
+                        oficina.disputarCompeticao();
+                        break;
 
-                case 12:
-                    oficina.usarHabilidadeEspecial();
-                    break;
+                    case 12:
+                        oficina.usarHabilidadeEspecial();
+                        break;
 
-                case 13:
-                    oficina.reporAlmoxarifado();
-                    break;
+                    case 13:
+                        oficina.reporAlmoxarifado();
+                        break;
 
-                case 14:
-                   oficina.exibirEstatisticas();
-                    break;
+                    case 14:
+                        oficina.exibirEstatisticas();
+                        break;
 
-                case 15:
-                    oficina.exportarEstatisticas();
-                    break;
+                    case 15:
+                        oficina.exportarEstatisticas();
+                        break;
 
-                case 16:
-                    oficina.importarAndroides();
-                    break;
+                    case 16:
+                        oficina.importarAndroides();
+                        break;
 
-                case 17:
-                    oficina.exportarAndroides();
-                    break;
+                    case 17:
+                        oficina.exportarAndroides();
+                        break;
 
-                case 18:
-                    System.out.println("Encerrando o sistema...");
-                    break;
+                    case 18:
+                        System.out.println("Encerrando o sistema...");
+                        break;
 
-                default:
-                    System.out.println("Opção inválida! Tente novamente.");
-                 break;
+                    default:
+                        System.out.println("Opção inválida! Tente novamente.");
+                        break;
+                }
+            } catch (Exception e) {
+                System.out.println("Erro: " + e.getMessage());
+                System.out.println("Tente novamente.");
             }
 
         } while (opcao != 18);
