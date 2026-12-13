@@ -4,8 +4,10 @@
  */
 package com.smartdroides.main;
 
+import com.smartdroides.almoxarifado.Insumo;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -51,6 +53,7 @@ public abstract class Android {
     }
 
     private Map<Atividade, Map<Atributo, Integer>> modificadores;
+    private Set<Insumo> insumosCompativeis;
 
     private final String nome;
     private final int idade;
@@ -60,15 +63,16 @@ public abstract class Android {
     private int lubrificacao;
     private int estabilidade;
     private int integridade;
-    
+
     private EstadoBateria eBateria;
     private EstadoLubrificacao eLubrificacao;
     private EstadoEstabilidade eEstabilidade;
     private EstadoIntegridade eIntegridade;
 
     private Boolean podeCompetir = false;
-    
-    protected Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade, Map<Atividade, Map<Atributo, Integer>> modificadores) {
+
+    protected Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao,
+            int estabilidade, Map<Atividade, Map<Atributo, Integer>> modificadores, Set<Insumo> insumosCompativeis) {
         this.nome = nome;
         this.idade = idade;
         this.nivel = nivel;
@@ -78,6 +82,7 @@ public abstract class Android {
         this.estabilidade = estabilidade;
         calcIntegridade();
         this.modificadores = modificadores;
+        this.insumosCompativeis = insumosCompativeis;
     }
 
     private void calcIntegridade() {
@@ -131,10 +136,9 @@ public abstract class Android {
                 }
             }
             case Atributo.EXPERIENCIA -> {
-                if (valor <= 0){
+                if (valor <= 0) {
                     break;
-                }
-                else if ((experiencia += valor) > 100) {
+                } else if ((experiencia += valor) > 100) {
                     experiencia = experiencia + valor - 100;
                     atualizarFirmware();
                 } else {
@@ -159,10 +163,11 @@ public abstract class Android {
                     bateria += valor;
                 }
             }
-            default -> throw new AssertionError(atributo.name());
+            default ->
+                throw new AssertionError(atributo.name());
 
         }
-        
+
         atualizarEstados();
         atualizarFirmware();
     }
@@ -198,7 +203,7 @@ public abstract class Android {
             mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO)));
             System.out.println("SUCESSO: " + nome + " treinou no circuito.");
             return;
-            
+
         }
 
         if (integridade <= 40) {
@@ -219,7 +224,7 @@ public abstract class Android {
             mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA)));
             mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO)));
             mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE)));
-            
+
             System.out.println("SUCESSO: " + nome + " mapeou o setor.");
             return;
         }
@@ -259,8 +264,8 @@ public abstract class Android {
         System.out.println("Android incapaz de executar diagnostico.");
     }
 
-    public final void lubrificar(String insumo) {
-        if (integridade > 0 && lubrificacao < 90 && verificarInsumoCompativel(insumo) == true) {
+    public final void lubrificar(Insumo insumo) {
+        if (integridade > 0 && lubrificacao < 90 && insumosCompativeis.contains(insumo)) {
             //execLubrificacao();
             System.out.println("SUCESSO: " + nome + " foi lubrificado.");
             return;
@@ -272,7 +277,7 @@ public abstract class Android {
         if (lubrificacao > 90) {
             System.out.println("ERRO: Lubrificaçao maior que 90.");
         }
-        if (verificarInsumoCompativel(insumo) == false) {
+        if (insumosCompativeis.contains(insumo) == false) {
             System.out.println("Insumo " + insumo + " incompatível com " + nome);
         }
 
@@ -307,7 +312,5 @@ public abstract class Android {
 
         System.out.println("Android incapaz de competir. Açao cancelada.");
     }
-
-    protected abstract boolean verificarInsumoCompativel(String insumo);
 
 }
