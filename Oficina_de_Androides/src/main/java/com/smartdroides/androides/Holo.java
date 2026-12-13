@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.smartdroides.main;
+package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
 import java.util.EnumSet;
@@ -14,9 +14,8 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Falcao extends Android {
-
-    public Falcao(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+public class Holo extends Android {
+    public Holo(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
 
         super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), INSUMOS_COMP);
     }
@@ -25,34 +24,30 @@ public class Falcao extends Android {
         Map<Atividade, Map<Atributo, Integer>> mapa = new HashMap<>();
 
         Map<Atributo, Integer> treinar = new HashMap<>();
-        treinar.put(Atributo.EXPERIENCIA, 45);
+        treinar.put(Atributo.EXPERIENCIA, 35);
         treinar.put(Atributo.BATERIA, -25);
-        treinar.put(Atributo.LUBRIFICACAO, -15);
+        treinar.put(Atributo.LUBRIFICACAO, -10);
         mapa.put(Atividade.TREINAR, treinar);
 
         Map<Atributo, Integer> mapear = new HashMap<>();
-        mapear.put(Atributo.EXPERIENCIA, 25);
-        mapear.put(Atributo.BATERIA, -15);
-        mapear.put(Atributo.LUBRIFICACAO, -10);
-        mapear.put(Atributo.ESTABILIDADE, 5);
+        mapear.put(Atributo.EXPERIENCIA, 20);
+        mapear.put(Atributo.BATERIA, -20);
+        mapear.put(Atributo.LUBRIFICACAO, -5);
+        mapear.put(Atributo.ESTABILIDADE, 10);
         mapa.put(Atividade.MAPEAR, mapear);
 
         Map<Atributo, Integer> diagnosticar = new HashMap<>();
-        diagnosticar.put(Atributo.ESTABILIDADE, 20);
+        diagnosticar.put(Atributo.ESTABILIDADE, 35);
         diagnosticar.put(Atributo.BATERIA, -10);
         diagnosticar.put(Atributo.LUBRIFICACAO, -5);
         mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
 
         Map<Atributo, Integer> disputar = new HashMap<>();
-        disputar.put(Atributo.EXPERIENCIA, 70);
-        disputar.put(Atributo.BATERIA, -30);
-        disputar.put(Atributo.LUBRIFICACAO, -20);
-        disputar.put(Atributo.ESTABILIDADE, 10);
+        disputar.put(Atributo.EXPERIENCIA, 55);
+        disputar.put(Atributo.BATERIA, -35);
+        disputar.put(Atributo.LUBRIFICACAO, -15);
+        disputar.put(Atributo.ESTABILIDADE, 15);
         mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
-        
-        Map<Atributo, Integer> carregar = new HashMap<>();
-        carregar.put(Atributo.BATERIA, 30);
-        mapa.put(Atividade.CARREGAR, carregar);
 
         return mapa;
     }
@@ -65,7 +60,6 @@ public class Falcao extends Android {
 
     @Override
     protected void subirNivel() {
-        super.mudarAtributo(Android.Atributo.BATERIA, 5);
+        super.mudarAtributo(Android.Atributo.ESTABILIDADE, 5);
     }
-
 }

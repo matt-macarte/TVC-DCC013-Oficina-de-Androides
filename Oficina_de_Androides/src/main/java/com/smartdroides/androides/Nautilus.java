@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.smartdroides.main;
+package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
 import java.util.EnumSet;
@@ -14,8 +14,8 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Holo extends Android {
-    public Holo(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+public class Nautilus extends Android {
+    public Nautilus(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
 
         super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), INSUMOS_COMP);
     }
@@ -25,28 +25,28 @@ public class Holo extends Android {
 
         Map<Atributo, Integer> treinar = new HashMap<>();
         treinar.put(Atributo.EXPERIENCIA, 35);
-        treinar.put(Atributo.BATERIA, -25);
-        treinar.put(Atributo.LUBRIFICACAO, -10);
+        treinar.put(Atributo.BATERIA, -15);
+        treinar.put(Atributo.LUBRIFICACAO, -15);
         mapa.put(Atividade.TREINAR, treinar);
 
         Map<Atributo, Integer> mapear = new HashMap<>();
         mapear.put(Atributo.EXPERIENCIA, 20);
-        mapear.put(Atributo.BATERIA, -20);
-        mapear.put(Atributo.LUBRIFICACAO, -5);
-        mapear.put(Atributo.ESTABILIDADE, 10);
+        mapear.put(Atributo.BATERIA, -10);
+        mapear.put(Atributo.LUBRIFICACAO, -10);
+        mapear.put(Atributo.ESTABILIDADE, 5);
         mapa.put(Atividade.MAPEAR, mapear);
 
         Map<Atributo, Integer> diagnosticar = new HashMap<>();
-        diagnosticar.put(Atributo.ESTABILIDADE, 35);
+        diagnosticar.put(Atributo.ESTABILIDADE, 25);
         diagnosticar.put(Atributo.BATERIA, -10);
         diagnosticar.put(Atributo.LUBRIFICACAO, -5);
         mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
 
         Map<Atributo, Integer> disputar = new HashMap<>();
-        disputar.put(Atributo.EXPERIENCIA, 55);
-        disputar.put(Atributo.BATERIA, -35);
-        disputar.put(Atributo.LUBRIFICACAO, -15);
-        disputar.put(Atributo.ESTABILIDADE, 15);
+        disputar.put(Atributo.EXPERIENCIA, 60);
+        disputar.put(Atributo.BATERIA, -20);
+        disputar.put(Atributo.LUBRIFICACAO, -20);
+        disputar.put(Atributo.ESTABILIDADE, 10);
         mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
 
         return mapa;
@@ -60,6 +60,7 @@ public class Holo extends Android {
 
     @Override
     protected void subirNivel() {
-        super.mudarAtributo(Android.Atributo.ESTABILIDADE, 5);
+        super.mudarAtributo(Android.Atributo.BATERIA, 3);
+        super.mudarAtributo(Android.Atributo.ESTABILIDADE, 3);
     }
 }
