@@ -22,6 +22,18 @@ public class Almoxarifado {
     public int getQuantidade(Insumo insumo) {
         return estoque.get(insumo);
     }
+    
+    public void exibirEstoque() {
+        System.out.println("\nEstoque de Insumos do Almoxarifado:");
+        
+        System.out.println("1. Óleo Sintético Leve        = " + estoque.get(Insumo.OLEO_SINTETICO));
+        System.out.println("2. Óleo de Aviação            = " + estoque.get(Insumo.OLEO_AVIACAO));
+        System.out.println("3. Lubrificante de Grafite    = " + estoque.get(Insumo.LUBRIFICANTE_GRAFITE));
+        System.out.println("4. Óleo de Silicone           = " + estoque.get(Insumo.OLEO_SILICONE));
+        System.out.println("5. Graxa de Lítio             = " + estoque.get(Insumo.GRAXA_LITIO));
+        System.out.println("6. Graxa de Alta Pressão      = " + estoque.get(Insumo.GRAXA_ALTA_PRESSAO));
+        System.out.println("7. Kit de Manutenção Completo = " + estoque.get(Insumo.KIT_MANUTENCAO));
+    }
 
     public boolean retirar(Insumo insumo) {
         int quantidade = estoque.get(insumo);

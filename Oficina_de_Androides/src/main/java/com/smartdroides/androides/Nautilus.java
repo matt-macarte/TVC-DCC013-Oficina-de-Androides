@@ -67,4 +67,8 @@ public class Nautilus extends Android {
         super.mudarAtributo(Android.Atributo.BATERIA, 3);
         super.mudarAtributo(Android.Atributo.ESTABILIDADE, 3);
     }
+    @Override
+    public void executarEspecial(){
+        
+    }
 }

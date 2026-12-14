@@ -42,7 +42,9 @@ public abstract class Android {
         MAPEAR,
         DIAGNOSTICAR,
         DISPUTAR,
-        CARREGAR
+        CARREGAR,
+        LUBRIFICAR,
+        ESPECIAL
     }
 
     public enum Atributo {
@@ -134,7 +136,7 @@ public abstract class Android {
             eEstabilidade = EstadoEstabilidade.INSTAVEL;
         }
     }
-
+    
     // modificacoes
     protected void mudarAtributo(Atributo atributo, Integer valor) {
         switch (atributo) {
@@ -179,11 +181,11 @@ public abstract class Android {
                 throw new AssertionError(atributo.name());
 
         }
-        
+
         if(bateria == 0 || lubrificacao == 0 || estabilidade == 0){
             integridade = 0;
         }
-        
+
         atualizarEstados();
     }
 
@@ -238,13 +240,15 @@ public abstract class Android {
     }
 
     // ATIVIDADES
+    public abstract void executarEspecial();
+    
     public final void treinarNoCircuito() {
         if (integridade > 40 && bateria >= 20 && lubrificacao >= 20) {
             mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA)));
             mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA)));
             mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO)));
             System.out.println("SUCESSO: " + nome + " treinou no circuito.");
-            
+
             podeCarregar = true;
             return;
         }
@@ -308,11 +312,12 @@ public abstract class Android {
         System.out.println("Android incapaz de executar diagnostico.");
     }
 
-    public final void lubrificar(Insumo insumo, int val) {
+    public final void lubrificar(Insumo insumo) {
         if (integridade > 0 && lubrificacao < 90 && insumosCompativeis.contains(insumo)) {
-            mudarAtributo(Atributo.LUBRIFICACAO, val);
+            mudarAtributo(Atributo.LUBRIFICACAO, insumo.getAumentoLubrificacao());
             System.out.println("SUCESSO: " + nome + " foi lubrificado.");
             podeCarregar = true;
+            
             return;
         }
 
@@ -328,8 +333,8 @@ public abstract class Android {
 
         System.out.println("Android incapaz de lubrificar.");
     }
-    
-    public final void recarregar() {
+
+    public final void carregar() {
         if(!podeCarregar)
             return;
         else {

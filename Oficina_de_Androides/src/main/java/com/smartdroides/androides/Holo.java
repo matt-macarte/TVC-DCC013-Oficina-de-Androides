@@ -62,4 +62,8 @@ public class Holo extends Android {
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.ESTABILIDADE, 5);
     }
+    @Override
+    public void executarEspecial(){
+        
+    }
 }

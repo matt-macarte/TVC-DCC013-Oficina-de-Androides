@@ -69,5 +69,10 @@ public class Falcao extends Android {
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.BATERIA, 5);
     }
+    
+    @Override
+    public void executarEspecial(){
+        
+    }
 
 }

@@ -65,4 +65,8 @@ public class Sentinela extends Android {
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.LUBRIFICACAO, 5);
     }
+    @Override
+    public void executarEspecial(){
+        
+    }
 }
