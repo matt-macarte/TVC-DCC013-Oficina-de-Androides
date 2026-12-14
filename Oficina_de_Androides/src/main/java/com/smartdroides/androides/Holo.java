@@ -15,9 +15,9 @@ import java.util.Set;
  * @author matt
  */
 public class Holo extends Android {
-    public Holo(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
 
-        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), INSUMOS_COMP);
+    public Holo(String nome) {
+        super(nome, setModificadores(), INSUMOS_COMP);
     }
 
     private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {

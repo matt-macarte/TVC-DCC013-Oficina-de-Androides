@@ -15,9 +15,9 @@ import java.util.Set;
  * @author matt
  */
 public class Nautilus extends Android {
-    public Nautilus(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
 
-        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), INSUMOS_COMP);
+    public Nautilus(String nome) {
+        super(nome, setModificadores(), setInsumosCompativeis());
     }
 
     private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
@@ -52,11 +52,15 @@ public class Nautilus extends Android {
         return mapa;
     }
 
-    private static final Set<Insumo> INSUMOS_COMP = EnumSet.of(
-            Insumo.OLEO_SILICONE,
-            Insumo.GRAXA_ALTA_PRESSAO,
-            Insumo.KIT_MANUTENCAO
-    );
+    protected static Set<Insumo> setInsumosCompativeis() {
+        Set<Insumo> INSUMOS_COMP = EnumSet.of(
+                Insumo.OLEO_SINTETICO,
+                Insumo.OLEO_AVIACAO,
+                Insumo.KIT_MANUTENCAO
+        );
+
+        return INSUMOS_COMP;
+    }
 
     @Override
     protected void subirNivel() {

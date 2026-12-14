@@ -16,9 +16,8 @@ import java.util.Set;
  */
 public class Falcao extends Android {
 
-    public Falcao(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
-
-        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), setInsumosCompativeis());
+    public Falcao(String nome) {
+        super(nome, setModificadores(), setInsumosCompativeis());
     }
 
     protected static Map<Atividade, Map<Atributo, Integer>> setModificadores() {

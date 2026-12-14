@@ -37,7 +37,7 @@ public abstract class Android {
         INSTAVEL
     }
 
-    enum Atividade {
+    public enum Atividade {
         TREINAR,
         MAPEAR,
         DIAGNOSTICAR,
@@ -45,7 +45,7 @@ public abstract class Android {
         CARREGAR
     }
 
-    enum Atributo {
+    public enum Atributo {
         EXPERIENCIA,
         BATERIA,
         LUBRIFICACAO,
@@ -74,15 +74,14 @@ public abstract class Android {
     private Boolean podeCompetir = false;
     protected Boolean podeCarregar = true;
 
-    protected Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao,
-            int estabilidade, Map<Atividade, Map<Atributo, Integer>> modificadores, Set<Insumo> insumosCompativeis) {
+    protected Android(String nome, Map<Atividade, Map<Atributo, Integer>> modificadores, Set<Insumo> insumosCompativeis) {
         this.nome = nome;
-        this.idade = idade;
-        this.nivel = nivel;
-        this.experiencia = experiencia;
-        this.bateria = bateria;
-        this.lubrificacao = lubrificacao;
-        this.estabilidade = estabilidade;
+        this.idade = 0;
+        this.nivel = 0;
+        this.experiencia = 0;
+        this.bateria = 80;
+        this.lubrificacao = 80;
+        this.estabilidade = 80;
         calcIntegridade();
         this.modificadoresBase = modificadores;
         this.modificadores = copiarModificadores(modificadores);
