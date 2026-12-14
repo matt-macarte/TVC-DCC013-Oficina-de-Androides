@@ -4,10 +4,48 @@
  */
 package com.smartdroides.oficina;
 
+import com.smartdroides.androides.Android;
+import java.util.List;
+
 /**
  *
  * @author matt
  */
 public class Oficina {
+
+    public enum ModelosAndroid {
+        FALCAO,
+        FALCAO_ORBITAL,
+        HOLO,
+        NAUTILUS,
+        SENTINELA,
+        TITA
+    }
     
+    private List<Android> listaAndroides;
+
+    public Oficina() {
+
+    }
+
+    // gerenciamento de androides da ofc
+    public void cadastrarAndroid() {
+    }
+
+    public void listarAndroides() {
+    }
+
+    public void removerAndroid() {
+    }
+
+    // exibicoes
+    public void exibirInformacoes() {
+    }
+
+    public void exibirEstadoAtual() {
+    }
+
+    // atividades androides
+    public void processarAtividadeAndroid() {
+    }
 }

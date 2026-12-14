@@ -15,8 +15,9 @@ import java.util.Set;
  * @author matt
  */
 public class Tita extends Android {
-    public Tita(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
-        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, setModificadores(), INSUMOS_COMP);
+
+    public Tita(String nome) {
+        super(nome, setModificadores(), setInsumosCompativeis());
     }
 
     private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
@@ -51,11 +52,14 @@ public class Tita extends Android {
         return mapa;
     }
 
-    private static final Set<Insumo> INSUMOS_COMP = EnumSet.of(
-            Insumo.GRAXA_LITIO,
-            Insumo.GRAXA_ALTA_PRESSAO,
-            Insumo.KIT_MANUTENCAO
-    );
+    protected static Set<Insumo> setInsumosCompativeis() {
+        Set<Insumo> INSUMOS_COMP = EnumSet.of(
+                Insumo.GRAXA_LITIO,
+                Insumo.GRAXA_ALTA_PRESSAO,
+                Insumo.KIT_MANUTENCAO
+        );
+        return INSUMOS_COMP;
+    }
 
     @Override
     protected void subirNivel() {
