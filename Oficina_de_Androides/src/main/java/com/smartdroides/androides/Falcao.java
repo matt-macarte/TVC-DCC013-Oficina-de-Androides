@@ -17,7 +17,7 @@ import java.util.Set;
 public class Falcao extends Android {
 
     public Falcao(String nome) {
-        super(nome, setModificadores(), setInsumosCompativeis());
+        super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
     }
 
     protected static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
@@ -63,6 +63,15 @@ public class Falcao extends Android {
                 Insumo.KIT_MANUTENCAO
         );
         return INSUMOS_COMP;
+    }
+    
+    protected static Map<Atributo, Integer> setDesgasteTempo(){
+        Map<Atributo, Integer> desgaste = new HashMap<>();
+        desgaste.put(Atributo.BATERIA, -5);
+        desgaste.put(Atributo.LUBRIFICACAO, -4);
+        desgaste.put(Atributo.ESTABILIDADE, -2);
+        
+        return desgaste;
     }
 
     @Override

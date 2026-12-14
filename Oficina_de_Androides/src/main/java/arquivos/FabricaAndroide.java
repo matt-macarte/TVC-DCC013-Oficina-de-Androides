@@ -9,13 +9,13 @@
  */
 package arquivos;
 
-import androide.Androide;
-import androide.ModeloAndroide;
-
-
-@FunctionalInterface
-public interface FabricaAndroide {
-
-    Androide criar(ModeloAndroide modelo, String nome, int idade, int nivel, int experiencia,
-                   int bateria, int lubrificacao, int estabilidade);
-}
+//import androide.Androide;
+//import androide.ModeloAndroide;
+//
+//
+//@FunctionalInterface
+//public interface FabricaAndroide {
+//
+//    Androide criar(ModeloAndroide modelo, String nome, int idade, int nivel, int experiencia,
+//                   int bateria, int lubrificacao, int estabilidade);
+//}

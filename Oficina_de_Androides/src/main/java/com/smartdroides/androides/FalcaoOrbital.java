@@ -17,7 +17,7 @@ import java.util.Set;
 public class FalcaoOrbital extends Android {
 
     public FalcaoOrbital(String nome) {
-        super(nome, setModificadores(), setInsumosCompativeis());
+        super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
     }
 
     protected static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
@@ -54,6 +54,15 @@ public class FalcaoOrbital extends Android {
         mapa.put(Atividade.CARREGAR, carregar);
 
         return mapa;
+    }
+    
+    protected static Map<Atributo, Integer> setDesgasteTempo(){
+        Map<Atributo, Integer> desgaste = new HashMap<>();
+        desgaste.put(Atributo.BATERIA, -5);
+        desgaste.put(Atributo.LUBRIFICACAO, -4);
+        desgaste.put(Atributo.ESTABILIDADE, -2);
+        
+        return desgaste;
     }
 
     protected static Set<Insumo> setInsumosCompativeis() {

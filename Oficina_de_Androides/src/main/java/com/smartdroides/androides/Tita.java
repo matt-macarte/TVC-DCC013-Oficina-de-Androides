@@ -17,7 +17,7 @@ import java.util.Set;
 public class Tita extends Android {
 
     public Tita(String nome) {
-        super(nome, setModificadores(), setInsumosCompativeis());
+        super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
     }
 
     private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
@@ -50,6 +50,15 @@ public class Tita extends Android {
         mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
 
         return mapa;
+    }
+    
+    protected static Map<Atributo, Integer> setDesgasteTempo(){
+        Map<Atributo, Integer> desgaste = new HashMap<>();
+        desgaste.put(Atributo.BATERIA, -5);
+        desgaste.put(Atributo.LUBRIFICACAO, -4);
+        desgaste.put(Atributo.ESTABILIDADE, -2);
+        
+        return desgaste;
     }
 
     protected static Set<Insumo> setInsumosCompativeis() {

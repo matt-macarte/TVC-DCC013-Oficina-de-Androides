@@ -17,7 +17,7 @@ import java.util.Set;
 public class Holo extends Android {
 
     public Holo(String nome) {
-        super(nome, setModificadores(), INSUMOS_COMP);
+        super(nome, setModificadores(), setDesgasteTempo(), INSUMOS_COMP);
     }
 
     private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
@@ -50,6 +50,15 @@ public class Holo extends Android {
         mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
 
         return mapa;
+    }
+    
+    protected static Map<Atributo, Integer> setDesgasteTempo(){
+        Map<Atributo, Integer> desgaste = new HashMap<>();
+        desgaste.put(Atributo.BATERIA, -8);
+        desgaste.put(Atributo.LUBRIFICACAO, -2);
+        desgaste.put(Atributo.ESTABILIDADE, -3);
+        
+        return desgaste;
     }
 
     private static final Set<Insumo> INSUMOS_COMP = EnumSet.of(

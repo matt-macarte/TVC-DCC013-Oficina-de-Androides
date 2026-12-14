@@ -35,16 +35,15 @@ public class Almoxarifado {
         System.out.println("7. Kit de Manutenção Completo = " + estoque.get(Insumo.KIT_MANUTENCAO));
     }
 
-    public boolean retirar(Insumo insumo) {
+    public void retirar(Insumo insumo) {
         int quantidade = estoque.get(insumo);
 
-        if (quantidade <= 0) {
-            System.out.println("Não há esse insumo no estoque!");
-            return false;
+        if (estoque.get(insumo) <= 0 || !estoque.containsKey(insumo)) {
+            throw new IndexOutOfBoundsException ("Não há esse insumo no estoque!");
         }
 
         estoque.put(insumo, quantidade - 1);
-        return true;
+        
     }
 
     public void repor() {
