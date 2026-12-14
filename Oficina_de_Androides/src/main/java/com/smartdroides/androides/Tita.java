@@ -1,0 +1,72 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.smartdroides.androides;
+
+import com.smartdroides.almoxarifado.Insumo;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ *
+ * @author matt
+ */
+public class Tita extends Android {
+
+    public Tita(String nome) {
+        super(nome, setModificadores(), setInsumosCompativeis());
+    }
+
+    private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
+        Map<Atividade, Map<Atributo, Integer>> mapa = new HashMap<>();
+
+        Map<Atributo, Integer> treinar = new HashMap<>();
+        treinar.put(Atributo.EXPERIENCIA, 40);
+        treinar.put(Atributo.BATERIA, -15);
+        treinar.put(Atributo.LUBRIFICACAO, -25);
+        mapa.put(Atividade.TREINAR, treinar);
+
+        Map<Atributo, Integer> mapear = new HashMap<>();
+        mapear.put(Atributo.EXPERIENCIA, 25);
+        mapear.put(Atributo.BATERIA, -10);
+        mapear.put(Atributo.LUBRIFICACAO, -15);
+        mapear.put(Atributo.ESTABILIDADE, -5);
+        mapa.put(Atividade.MAPEAR, mapear);
+
+        Map<Atributo, Integer> diagnosticar = new HashMap<>();
+        diagnosticar.put(Atributo.ESTABILIDADE, 15);
+        diagnosticar.put(Atributo.BATERIA, -5);
+        diagnosticar.put(Atributo.LUBRIFICACAO, -10);
+        mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
+
+        Map<Atributo, Integer> disputar = new HashMap<>();
+        disputar.put(Atributo.EXPERIENCIA, 65);
+        disputar.put(Atributo.BATERIA, -20);
+        disputar.put(Atributo.LUBRIFICACAO, -25);
+        disputar.put(Atributo.ESTABILIDADE, 10);
+        mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
+
+        return mapa;
+    }
+
+    protected static Set<Insumo> setInsumosCompativeis() {
+        Set<Insumo> INSUMOS_COMP = EnumSet.of(
+                Insumo.GRAXA_LITIO,
+                Insumo.GRAXA_ALTA_PRESSAO,
+                Insumo.KIT_MANUTENCAO
+        );
+        return INSUMOS_COMP;
+    }
+
+    @Override
+    protected void subirNivel() {
+        super.mudarAtributo(Android.Atributo.BATERIA, 5);
+    }
+    @Override
+    public void executarEspecial(){
+        
+    }
+}

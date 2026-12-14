@@ -2,10 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.smartdroides.main;
+package com.smartdroides.androides;
 
+import com.smartdroides.almoxarifado.Insumo;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -35,14 +37,17 @@ public abstract class Android {
         INSTAVEL
     }
 
-    enum Atividade {
+    public enum Atividade {
         TREINAR,
         MAPEAR,
         DIAGNOSTICAR,
-        DISPUTAR
+        DISPUTAR,
+        CARREGAR,
+        LUBRIFICAR,
+        ESPECIAL
     }
 
-    enum Atributo {
+    public enum Atributo {
         EXPERIENCIA,
         BATERIA,
         LUBRIFICACAO,
@@ -50,7 +55,9 @@ public abstract class Android {
         INTEGRIDADE
     }
 
+    private Map<Atividade, Map<Atributo, Integer>> modificadoresBase;
     private Map<Atividade, Map<Atributo, Integer>> modificadores;
+    private Set<Insumo> insumosCompativeis;
 
     private final String nome;
     private final int idade;
@@ -60,24 +67,36 @@ public abstract class Android {
     private int lubrificacao;
     private int estabilidade;
     private int integridade;
-    
+
     private EstadoBateria eBateria;
     private EstadoLubrificacao eLubrificacao;
     private EstadoEstabilidade eEstabilidade;
     private EstadoIntegridade eIntegridade;
 
     private Boolean podeCompetir = false;
-    
-    protected Android(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade, Map<Atividade, Map<Atributo, Integer>> modificadores) {
+    protected Boolean podeCarregar = true;
+
+    protected Android(String nome, Map<Atividade, Map<Atributo, Integer>> modificadores, Set<Insumo> insumosCompativeis) {
         this.nome = nome;
-        this.idade = idade;
-        this.nivel = nivel;
-        this.experiencia = experiencia;
-        this.bateria = bateria;
-        this.lubrificacao = lubrificacao;
-        this.estabilidade = estabilidade;
+        this.idade = 0;
+        this.nivel = 0;
+        this.experiencia = 0;
+        this.bateria = 80;
+        this.lubrificacao = 80;
+        this.estabilidade = 80;
         calcIntegridade();
-        this.modificadores = modificadores;
+        this.modificadoresBase = modificadores;
+        this.modificadores = copiarModificadores(modificadores);
+        this.insumosCompativeis = insumosCompativeis;
+    }
+
+    private Map<Atividade, Map<Atributo, Integer>> copiarModificadores(
+            Map<Atividade, Map<Atributo, Integer>> origem) {
+        Map<Atividade, Map<Atributo, Integer>> copia = new HashMap<>();
+        for (var entry : origem.entrySet()) {
+            copia.put(entry.getKey(), new HashMap<>(entry.getValue()));
+        }
+        return copia;
     }
 
     private void calcIntegridade() {
@@ -117,13 +136,13 @@ public abstract class Android {
             eEstabilidade = EstadoEstabilidade.INSTAVEL;
         }
     }
-
+    
     // modificacoes
-    protected void mudarAtributo(Atributo atributo, int valor) {
+    protected void mudarAtributo(Atributo atributo, Integer valor) {
         switch (atributo) {
             case Atributo.BATERIA -> {
-                if ((bateria += valor) > 100) {
-                    bateria = 100;
+                if ((bateria += valor) >= 100) {
+                    bateria = 99;
                 } else if ((bateria += valor) < 0) {
                     bateria = 0;
                 } else {
@@ -131,10 +150,9 @@ public abstract class Android {
                 }
             }
             case Atributo.EXPERIENCIA -> {
-                if (valor <= 0){
+                if (valor <= 0) {
                     break;
-                }
-                else if ((experiencia += valor) > 100) {
+                } else if ((experiencia += valor) > 100) {
                     experiencia = experiencia + valor - 100;
                     atualizarFirmware();
                 } else {
@@ -142,8 +160,8 @@ public abstract class Android {
                 }
             }
             case Atributo.LUBRIFICACAO -> {
-                if ((lubrificacao += valor) > 100) {
-                    lubrificacao = 100;
+                if ((lubrificacao += valor) >= 100) {
+                    lubrificacao = 99;
                 } else if ((lubrificacao += valor) < 0) {
                     lubrificacao = 0;
                 } else {
@@ -151,20 +169,24 @@ public abstract class Android {
                 }
             }
             case Atributo.ESTABILIDADE -> {
-                if ((estabilidade += valor) > 100) {
-                    estabilidade = 100;
+                if ((estabilidade += valor) >= 100) {
+                    estabilidade = 99;
                 } else if ((estabilidade += valor) < 0) {
                     estabilidade = 0;
                 } else {
-                    bateria += valor;
+                    estabilidade += valor;
                 }
             }
-            default -> throw new AssertionError(atributo.name());
+            default ->
+                throw new AssertionError(atributo.name());
 
         }
-        
+
+        if(bateria == 0 || lubrificacao == 0 || estabilidade == 0){
+            integridade = 0;
+        }
+
         atualizarEstados();
-        atualizarFirmware();
     }
 
     // exibicoes
@@ -185,20 +207,50 @@ public abstract class Android {
         System.out.println("Estabilidade: " + eEstabilidade);
     }
 
-    // funcoes abstratas
-    protected abstract void atualizarModificadores();
+    // atualizar nivel
+    protected abstract void subirNivel();
 
-    protected abstract void atualizarFirmware();
+    private void modificadoresNivel() {
+        int mod = nivel / 10;
+
+        for (var entryAtividade : modificadoresBase.entrySet()) {
+            Atividade atividade = entryAtividade.getKey();
+            Map<Atributo, Integer> mapaBase = entryAtividade.getValue();
+            Map<Atributo, Integer> mapaAtual = modificadores.get(atividade);
+
+            for (var entryAtributo : mapaBase.entrySet()) {
+                Atributo atributo = entryAtributo.getKey();
+                int valorBase = entryAtributo.getValue();
+                int novoValor;
+
+                if (atributo == Atributo.EXPERIENCIA) {
+                    novoValor = Math.max(0, valorBase - mod);
+                } else {
+                    novoValor = valorBase + mod;
+                }
+
+                mapaAtual.put(atributo, novoValor);
+            }
+        }
+    }
+
+    private void atualizarFirmware() {
+        subirNivel();
+        modificadoresNivel();
+    }
 
     // ATIVIDADES
+    public abstract void executarEspecial();
+    
     public final void treinarNoCircuito() {
         if (integridade > 40 && bateria >= 20 && lubrificacao >= 20) {
             mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA)));
-            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO)));
+            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO)));
             System.out.println("SUCESSO: " + nome + " treinou no circuito.");
+
+            podeCarregar = true;
             return;
-            
         }
 
         if (integridade <= 40) {
@@ -216,10 +268,10 @@ public abstract class Android {
     public final void mapearSetor() {
         if (integridade > 20 && bateria >= 15 && lubrificacao >= 15) {
             mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.MAPEAR).get(Atributo.EXPERIENCIA)));
-            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO)));
-            mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE)));
-            
+            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO)));
+            mudarAtributo(Atributo.ESTABILIDADE, (modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE)));
+
             System.out.println("SUCESSO: " + nome + " mapeou o setor.");
             return;
         }
@@ -239,10 +291,11 @@ public abstract class Android {
 
     public final void executarDiagnostico() {
         if (integridade > 20 && bateria >= 50 && lubrificacao >= 50) {
-            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO)));
-            mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE)));
+            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO)));
+            mudarAtributo(Atributo.ESTABILIDADE, (modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE)));
             System.out.println("SUCESSO: " + nome + " executou o diagnóstico.");
+            podeCarregar = true;
             return;
         }
 
@@ -259,10 +312,12 @@ public abstract class Android {
         System.out.println("Android incapaz de executar diagnostico.");
     }
 
-    public final void lubrificar(String insumo) {
-        if (integridade > 0 && lubrificacao < 90 && verificarInsumoCompativel(insumo) == true) {
-            //execLubrificacao();
+    public final void lubrificar(Insumo insumo) {
+        if (integridade > 0 && lubrificacao < 90 && insumosCompativeis.contains(insumo)) {
+            mudarAtributo(Atributo.LUBRIFICACAO, insumo.getAumentoLubrificacao());
             System.out.println("SUCESSO: " + nome + " foi lubrificado.");
+            podeCarregar = true;
+            
             return;
         }
 
@@ -272,11 +327,21 @@ public abstract class Android {
         if (lubrificacao > 90) {
             System.out.println("ERRO: Lubrificaçao maior que 90.");
         }
-        if (verificarInsumoCompativel(insumo) == false) {
+        if (insumosCompativeis.contains(insumo) == false) {
             System.out.println("Insumo " + insumo + " incompatível com " + nome);
         }
 
         System.out.println("Android incapaz de lubrificar.");
+    }
+
+    public final void carregar() {
+        if(!podeCarregar)
+            return;
+        else {
+            mudarAtributo(Atributo.BATERIA, modificadores.get(Atividade.CARREGAR).get(Atributo.BATERIA));
+            System.out.println("SUCESSO: " + nome + " foi recarregado.");
+            podeCarregar = false;
+        }
     }
 
     public final void disputarCompeticao() {
@@ -287,11 +352,12 @@ public abstract class Android {
 
         if (integridade > 40 && bateria >= 50 && lubrificacao >= 50) {
             mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.DISPUTAR).get(Atributo.EXPERIENCIA)));
-            mudarAtributo(Atributo.BATERIA, (-modificadores.get(Atividade.DISPUTAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (-modificadores.get(Atividade.DISPUTAR).get(Atributo.LUBRIFICACAO)));
-            mudarAtributo(Atributo.ESTABILIDADE, (-modificadores.get(Atividade.DISPUTAR).get(Atributo.ESTABILIDADE)));
+            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.DISPUTAR).get(Atributo.BATERIA)));
+            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.DISPUTAR).get(Atributo.LUBRIFICACAO)));
+            mudarAtributo(Atributo.ESTABILIDADE, (modificadores.get(Atividade.DISPUTAR).get(Atributo.ESTABILIDADE)));
             podeCompetir = false;
             System.out.println("SUCESSO: " + nome + " disputou uma competiçao.");
+            podeCarregar = true;
             return;
         }
 
@@ -307,7 +373,5 @@ public abstract class Android {
 
         System.out.println("Android incapaz de competir. Açao cancelada.");
     }
-
-    protected abstract boolean verificarInsumoCompativel(String insumo);
 
 }
