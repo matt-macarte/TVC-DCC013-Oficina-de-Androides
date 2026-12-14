@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.AutoReparavel;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Tita extends Android {
+public class Tita extends Android implements AutoReparavel{
 
     public Tita(String nome) {
         super(nome, setModificadores(), setInsumosCompativeis());

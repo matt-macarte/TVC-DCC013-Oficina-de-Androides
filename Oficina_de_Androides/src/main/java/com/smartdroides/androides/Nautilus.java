@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.Submersivel;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Nautilus extends Android {
+public class Nautilus extends Android implements Submersivel{
 
     public Nautilus(String nome) {
         super(nome, setModificadores(), setInsumosCompativeis());

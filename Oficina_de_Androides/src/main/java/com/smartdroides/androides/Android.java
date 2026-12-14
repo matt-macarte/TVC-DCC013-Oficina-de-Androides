@@ -105,6 +105,29 @@ public abstract class Android {
         }
     }
 
+    protected int getAtributo(Atributo qual) {
+        switch (qual) {
+
+            case Atributo.EXPERIENCIA -> {
+                return experiencia;
+            }
+            case Atributo.BATERIA -> {
+                return bateria;
+            }
+            case Atributo.LUBRIFICACAO -> {
+                return lubrificacao;
+            }
+            case Atributo.ESTABILIDADE -> {
+                return estabilidade;
+            }
+            case Atributo.INTEGRIDADE -> {
+                return integridade;
+            }
+        }
+
+        return 0;
+    }
+
     private void atualizarEstados() {
         if (integridade > 70) {
             eIntegridade = EstadoIntegridade.OPERACIONAL;

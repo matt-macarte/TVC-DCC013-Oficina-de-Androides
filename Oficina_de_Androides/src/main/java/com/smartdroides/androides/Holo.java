@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.Holografico;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Holo extends Android {
+public class Holo extends Android implements Holografico{
 
     public Holo(String nome) {
         super(nome, setModificadores(), INSUMOS_COMP);

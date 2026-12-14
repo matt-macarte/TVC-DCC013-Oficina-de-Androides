@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.Voador;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class FalcaoOrbital extends Android {
+public class FalcaoOrbital extends Android implements Voador, AutoDidata{
 
     public FalcaoOrbital(String nome) {
         super(nome, setModificadores(), setInsumosCompativeis());
