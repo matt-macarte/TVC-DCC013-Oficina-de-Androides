@@ -64,4 +64,16 @@ public class Holo extends Android implements Holografico{
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.ESTABILIDADE, 5);
     }
+
+    @Override
+    public void projetarHolograma() {
+        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+            mudarAtributo(Atributo.ESTABILIDADE, valor());
+            podeCarregar=true;
+            System.out.println("projetou holograma");
+        }
+        else{
+            System.out.println("androide desativado");
+        }
+    }
 }

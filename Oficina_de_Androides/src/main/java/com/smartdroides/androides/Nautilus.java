@@ -69,4 +69,16 @@ public class Nautilus extends Android implements Submersivel{
         super.mudarAtributo(Android.Atributo.BATERIA, 3);
         super.mudarAtributo(Android.Atributo.ESTABILIDADE, 3);
     }
+
+    @Override
+    public void submergir() {
+        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+            mudarAtributo(Atributo.ESTABILIDADE, valor());
+            podeCarregar=true;
+            System.out.println("submergiu");
+        }
+        else{
+            System.out.println("androide desativado");
+        }
+    }
 }

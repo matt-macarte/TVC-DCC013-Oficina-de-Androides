@@ -4,5 +4,8 @@ package com.smartdroides.habilidades;
  * @author hanna
  */
 public interface AutoDidata {
-    boolean aprenderPorReforco();
+    default int valor(){  
+        return 30; 
+    }
+    void aprenderPorReforco();
 }

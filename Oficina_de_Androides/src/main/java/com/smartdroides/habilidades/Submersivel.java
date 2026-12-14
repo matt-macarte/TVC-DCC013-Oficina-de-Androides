@@ -4,5 +4,8 @@ package com.smartdroides.habilidades;
  * @author hanna
  */
 public interface Submersivel {
-    boolean submergir();
+    default int valor(){  
+        return 10; 
+    }
+    void submergir();
 }

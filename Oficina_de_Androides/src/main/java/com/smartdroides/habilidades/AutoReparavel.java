@@ -4,5 +4,8 @@ package com.smartdroides.habilidades;
  * @author hanna
  */
 public interface AutoReparavel {
-    boolean executarAutoReparo();
+    default int valor(){  
+        return 30; 
+    }
+    void executarAutoReparo();
 }

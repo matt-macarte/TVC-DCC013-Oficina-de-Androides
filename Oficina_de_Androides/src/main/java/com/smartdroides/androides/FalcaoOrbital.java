@@ -5,6 +5,7 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.AutoDidata;
 import com.smartdroides.habilidades.Voador;
 
 import java.util.EnumSet;
@@ -72,4 +73,15 @@ public class FalcaoOrbital extends Android implements Voador, AutoDidata{
         super.mudarAtributo(Android.Atributo.BATERIA, 5);
     }
 
+    @Override
+    public void aprenderPorReforco() {
+        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+            mudarAtributo(Atributo.LUBRIFICACAO, valor());
+            podeCarregar=true;
+            System.out.println("aprendeu por reforço");
+        }
+        else{
+            System.out.println("androide desativado");
+        }
+    }
 }

@@ -67,4 +67,16 @@ public class Tita extends Android implements AutoReparavel{
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.BATERIA, 5);
     }
+
+    @Override
+    public void executarAutoReparo() {
+        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+            mudarAtributo(Atributo.LUBRIFICACAO, valor());
+            podeCarregar=true;
+            System.out.println("auto reparou");
+        }
+        else{
+            System.out.println("androide desativado");
+        }
+    }
 }
