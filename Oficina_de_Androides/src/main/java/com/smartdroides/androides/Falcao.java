@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.Voador;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Falcao extends Android {
+public class Falcao extends Android implements Voador {
 
     public Falcao(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
@@ -84,4 +86,15 @@ public class Falcao extends Android {
         
     }
 
+    @Override
+    public void voar() {
+        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+            mudarAtributo(Atributo.ESTABILIDADE, valor());
+            podeCarregar=true;
+            System.out.println("voou");
+        }
+        else{
+            System.out.println("androide desativado");
+        }
+    }
 }

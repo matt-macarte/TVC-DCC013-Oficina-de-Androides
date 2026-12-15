@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.AutoDidata;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Sentinela extends Android {
+public class Sentinela extends Android implements AutoDidata{
 
     public Sentinela(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());

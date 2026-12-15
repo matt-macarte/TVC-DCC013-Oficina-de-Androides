@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.AutoReparavel;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Tita extends Android {
+public class Tita extends Android implements AutoReparavel{
 
     public Tita(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
@@ -74,6 +76,17 @@ public class Tita extends Android {
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.BATERIA, 5);
     }
+
+    @Override
+    public void executarAutoReparo() {
+        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+            mudarAtributo(Atributo.LUBRIFICACAO, valor());
+            podeCarregar=true;
+            System.out.println("auto reparou");
+        }
+        else{
+            System.out.println("androide desativado");
+        }
     @Override
     public void executarEspecial(){
         

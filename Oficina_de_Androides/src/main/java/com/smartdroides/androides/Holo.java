@@ -5,6 +5,8 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
+import com.smartdroides.habilidades.Holografico;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Holo extends Android {
+public class Holo extends Android implements Holografico{
 
     public Holo(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), INSUMOS_COMP);
@@ -74,5 +76,16 @@ public class Holo extends Android {
     @Override
     public void executarEspecial(){
         
+
+    @Override
+    public void projetarHolograma() {
+        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+            mudarAtributo(Atributo.ESTABILIDADE, valor());
+            podeCarregar=true;
+            System.out.println("projetou holograma");
+        }
+        else{
+            System.out.println("androide desativado");
+        }
     }
 }
