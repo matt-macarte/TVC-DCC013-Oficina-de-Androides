@@ -54,7 +54,11 @@ public class Holo extends Android implements Holografico {
         disputar.put(Atributo.BATERIA, -35);
         disputar.put(Atributo.LUBRIFICACAO, -15);
         disputar.put(Atributo.ESTABILIDADE, 15);
-        mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
+        mapa.put(Atividade.DISPUTAR, disputar);
+
+        Map<Atributo, Integer> carregar = new HashMap<>();
+        carregar.put(Atributo.BATERIA, 40);
+        mapa.put(Atividade.CARREGAR, carregar);
 
         return mapa;
     }

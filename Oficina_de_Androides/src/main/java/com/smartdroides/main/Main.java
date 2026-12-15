@@ -6,6 +6,8 @@ package com.smartdroides.main;
 
 import com.smartdroides.androides.Android;
 import com.smartdroides.androides.Falcao;
+import com.smartdroides.oficina.MenuConsole;
+import com.smartdroides.oficina.Oficina;
 import com.smartdroides.oficina.Oficina.ModeloAndroid;
 
 /**
@@ -16,8 +18,10 @@ public class Main {
 
     public static void main(String[] args) {
         System.out.println("Hello World!");
-        Android test = new Falcao("Jorge");
-        System.out.println("tipoo: " + test.getClass().getSimpleName() );
-        System.out.println("enum: " + ModeloAndroid.FALCAO.toString());
+        
+        Oficina oficina = new Oficina();
+        MenuConsole menu = new MenuConsole(oficina);
+        
+        menu.iniciar();
     }
 }

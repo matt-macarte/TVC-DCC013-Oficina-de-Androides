@@ -54,7 +54,11 @@ public class Sentinela extends Android {
         disputar.put(Atributo.BATERIA, -15);
         disputar.put(Atributo.LUBRIFICACAO, -15);
         disputar.put(Atributo.ESTABILIDADE, 5);
-        mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
+        mapa.put(Atividade.DISPUTAR, disputar);
+
+        Map<Atributo, Integer> carregar = new HashMap<>();
+        carregar.put(Atributo.BATERIA, 20);
+        mapa.put(Atividade.CARREGAR, carregar);
 
         return mapa;
     }

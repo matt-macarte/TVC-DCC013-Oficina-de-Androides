@@ -54,7 +54,11 @@ public class Tita extends Android implements AutoReparavel {
         disputar.put(Atributo.BATERIA, -20);
         disputar.put(Atributo.LUBRIFICACAO, -25);
         disputar.put(Atributo.ESTABILIDADE, 10);
-        mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
+        mapa.put(Atividade.DISPUTAR, disputar);
+
+        Map<Atributo, Integer> carregar = new HashMap<>();
+        carregar.put(Atributo.BATERIA, 20);
+        mapa.put(Atividade.CARREGAR, carregar);
 
         return mapa;
     }

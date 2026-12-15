@@ -54,7 +54,7 @@ public class Falcao extends Android implements Voador {
         disputar.put(Atributo.BATERIA, -30);
         disputar.put(Atributo.LUBRIFICACAO, -20);
         disputar.put(Atributo.ESTABILIDADE, 10);
-        mapa.put(Atividade.DIAGNOSTICAR, diagnosticar);
+        mapa.put(Atividade.DISPUTAR, disputar);
 
         Map<Atributo, Integer> carregar = new HashMap<>();
         carregar.put(Atributo.BATERIA, 30);

@@ -74,15 +74,15 @@ public abstract class Android {
 
     // cadastro manual
     protected Android(String nome, Map<Atividade, Map<Atributo, Integer>> modificadores,
-                      Map<Atributo, Integer> desgaste, Set<Insumo> insumosCompativeis) {
+            Map<Atributo, Integer> desgaste, Set<Insumo> insumosCompativeis) {
         this(nome, 0, 0, 0, 80, 80, 80, modificadores, desgaste, insumosCompativeis);
     }
 
     // Construtor completo (usado na leitura/importação de CSV)
     protected Android(String nome, int idade, int nivel, int experiencia,
-                      int bateria, int lubrificacao, int estabilidade,
-                      Map<Atividade, Map<Atributo, Integer>> modificadores,
-                      Map<Atributo, Integer> desgaste, Set<Insumo> insumosCompativeis) {
+            int bateria, int lubrificacao, int estabilidade,
+            Map<Atividade, Map<Atributo, Integer>> modificadores,
+            Map<Atributo, Integer> desgaste, Set<Insumo> insumosCompativeis) {
         this.nome = nome;
         this.idade = idade;
         this.nivel = nivel;
@@ -105,16 +105,37 @@ public abstract class Android {
         atualizarEstados();
     }
 
-    public int getIdade() { return idade; }
-    public int getNivel() { return nivel; }
-    public int getExperiencia() { return experiencia; }
-    public int getBateria() { return bateria; }
-    public int getLubrificacao() { return lubrificacao; }
-    public int getEstabilidade() { return estabilidade; }
-    public int getIntegridade() { return integridade; }
-    public String getNome() { return nome; }
+    public int getIdade() {
+        return idade;
+    }
 
-    
+    public int getNivel() {
+        return nivel;
+    }
+
+    public int getExperiencia() {
+        return experiencia;
+    }
+
+    public int getBateria() {
+        return bateria;
+    }
+
+    public int getLubrificacao() {
+        return lubrificacao;
+    }
+
+    public int getEstabilidade() {
+        return estabilidade;
+    }
+
+    public int getIntegridade() {
+        return integridade;
+    }
+
+    public String getNome() {
+        return nome;
+    }
 
     public boolean estaAtivo() {
         atualizarEstados();
@@ -249,9 +270,8 @@ public abstract class Android {
 
         }
 
-        if (bateria == 0 || lubrificacao == 0 || estabilidade == 0) {
-            integridade = 0;
-        }
+        calcIntegridade();
+        atualizarEstados();
 
         atualizarEstados();
     }
@@ -310,135 +330,136 @@ public abstract class Android {
 
     // ATIVIDADES
     public final void treinarNoCircuito() {
-        if (integridade > 40 && bateria >= 20 && lubrificacao >= 20) {
-            mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA)));
-            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO)));
-            System.out.println("SUCESSO: " + nome + " treinou no circuito.");
-
-            podeCarregar = true;
-            return;
-        }
-
         if (integridade <= 40) {
-            System.out.println("ERRO: Integridade menor ou igual a 40.");
+            throw new IllegalStateException("Integridade deve ser maior que 40 (atual: " + integridade + ").");
         }
         if (bateria < 20) {
-            System.out.println("ERRO: Bateria menor que 20.");
+            throw new IllegalStateException("Bateria insuficiente para treinar (mínimo 20, atual: " + bateria + ").");
         }
         if (lubrificacao < 20) {
-            System.out.println("ERRO: Lubrificaçao menor que 20.");
+            throw new IllegalStateException("Lubrificação insuficiente para treinar (mínimo 20, atual: " + lubrificacao + ").");
         }
-        System.out.println("Android incapaz de treinar no circuito.");
+
+        mudarAtributo(Atributo.EXPERIENCIA, modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA));
+        mudarAtributo(Atributo.BATERIA, modificadores.get(Atividade.TREINAR).get(Atributo.BATERIA));
+        mudarAtributo(Atributo.LUBRIFICACAO, modificadores.get(Atividade.TREINAR).get(Atributo.LUBRIFICACAO));
+        podeCarregar = true;
+        System.out.println("SUCESSO: " + nome + " treinou no circuito.");
     }
 
     public final void mapearSetor() {
-        if (integridade > 20 && bateria >= 15 && lubrificacao >= 15) {
-            mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.MAPEAR).get(Atributo.EXPERIENCIA)));
-            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO)));
-            mudarAtributo(Atributo.ESTABILIDADE, (modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE)));
-
-            System.out.println("SUCESSO: " + nome + " mapeou o setor.");
-            return;
-        }
-
         if (integridade <= 20) {
-            System.out.println("ERRO: Integridade menor ou igual a 20.");
+            throw new IllegalStateException("Integridade deve ser maior que 20 (atual: " + integridade + ").");
         }
         if (bateria < 15) {
-            System.out.println("ERRO: Bateria menor que 15.");
+            throw new IllegalStateException("Bateria insuficiente para mapear (mínimo 15, atual: " + bateria + ").");
         }
         if (lubrificacao < 15) {
-            System.out.println("ERRO: Lubrificaçao menor que 15.");
+            throw new IllegalStateException("Lubrificação insuficiente para mapear (mínimo 15, atual: " + lubrificacao + ").");
         }
 
-        System.out.println("Android incapaz de mapear setor.");
+        mudarAtributo(Atributo.EXPERIENCIA, modificadores.get(Atividade.MAPEAR).get(Atributo.EXPERIENCIA));
+        mudarAtributo(Atributo.BATERIA, modificadores.get(Atividade.MAPEAR).get(Atributo.BATERIA));
+        mudarAtributo(Atributo.LUBRIFICACAO, modificadores.get(Atividade.MAPEAR).get(Atributo.LUBRIFICACAO));
+        mudarAtributo(Atributo.ESTABILIDADE, modificadores.get(Atividade.MAPEAR).get(Atributo.ESTABILIDADE));
+        podeCarregar = true;
+        System.out.println("SUCESSO: " + nome + " mapeou o setor.");
     }
 
     public final void executarDiagnostico() {
-        if (integridade > 20 && bateria >= 50 && lubrificacao >= 50) {
-            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO)));
-            mudarAtributo(Atributo.ESTABILIDADE, (modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE)));
-            System.out.println("SUCESSO: " + nome + " executou o diagnóstico.");
-            podeCarregar = true;
-            return;
-        }
-
         if (integridade <= 20) {
-            System.out.println("ERRO: Integridade menor ou igual a 20.");
+            throw new IllegalStateException("Integridade deve ser maior que 20 (atual: " + integridade + ").");
         }
         if (bateria < 50) {
-            System.out.println("ERRO: Bateria menor que 50.");
+            throw new IllegalStateException("Bateria insuficiente para diagnóstico (mínimo 50, atual: " + bateria + ").");
         }
         if (lubrificacao < 50) {
-            System.out.println("ERRO: Lubrificaçao menor que 50.");
+            throw new IllegalStateException("Lubrificação insuficiente para diagnóstico (mínimo 50, atual: " + lubrificacao + ").");
         }
 
-        System.out.println("Android incapaz de executar diagnostico.");
+        mudarAtributo(Atributo.BATERIA, modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.BATERIA));
+        mudarAtributo(Atributo.LUBRIFICACAO, modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.LUBRIFICACAO));
+        mudarAtributo(Atributo.ESTABILIDADE, modificadores.get(Atividade.DIAGNOSTICAR).get(Atributo.ESTABILIDADE));
+        podeCarregar = true;
+        System.out.println("SUCESSO: " + nome + " executou o diagnóstico.");
     }
 
     public final void lubrificar(Insumo insumo) {
-        if (integridade > 0 && lubrificacao < 90 && insumosCompativeis.contains(insumo)) {
-            mudarAtributo(Atributo.LUBRIFICACAO, insumo.getAumentoLubrificacao());
-            System.out.println("SUCESSO: " + nome + " foi lubrificado.");
-            podeCarregar = true;
-
-            return;
-        }
-
         if (integridade == 0) {
-            System.out.println("ERRO: Integridade igual 0.");
+            throw new IllegalStateException("Androide desativado (integridade igual a 0).");
         }
-        if (lubrificacao > 90) {
-            System.out.println("ERRO: Lubrificaçao maior que 90.");
+        if (lubrificacao >= 90) {
+            throw new IllegalStateException("Lubrificação já está em " + lubrificacao + " (deve ser menor que 90).");
         }
-        if (insumosCompativeis.contains(insumo) == false) {
-            System.out.println("Insumo " + insumo + " incompatível com " + nome);
+        if (!insumosCompativeis.contains(insumo)) {
+            throw new IllegalArgumentException("Insumo " + insumo + " incompatível com " + nome + ".");
         }
 
-        System.out.println("Android incapaz de lubrificar.");
+        mudarAtributo(Atributo.LUBRIFICACAO, insumo.getAumentoLubrificacao());
+        podeCarregar = true;
+        System.out.println("SUCESSO: " + nome + " foi lubrificado.");
     }
 
     public final void carregar() {
-        if (!podeCarregar) {
-            return;
-        } else {
-            mudarAtributo(Atributo.BATERIA, modificadores.get(Atividade.CARREGAR).get(Atributo.BATERIA));
-            System.out.println("SUCESSO: " + nome + " foi recarregado.");
-            podeCarregar = false;
+        if (integridade == 0) {
+            throw new IllegalStateException("Androide desativado (integridade igual a 0).");
         }
+        if (bateria >= 90) {
+            throw new IllegalStateException("Bateria já está em " + bateria + " (deve ser menor que 90).");
+        }
+        if (!podeCarregar) {
+            throw new IllegalStateException("O androide precisa realizar outra atividade antes de recarregar novamente.");
+        }
+
+        mudarAtributo(Atributo.BATERIA, modificadores.get(Atividade.CARREGAR).get(Atributo.BATERIA));
+        podeCarregar = false;
+        System.out.println("SUCESSO: " + nome + " foi recarregado.");
     }
 
     public final void disputarCompeticao() {
-        if (podeCompetir == false || nivel % 15 != 0 || nivel == 0) {
-            System.out.println("ERRO: Competiçao nao disponível.");
-            return;
+        if (!podeCompetir || nivel % 15 != 0 || nivel == 0) {
+            throw new IllegalStateException("Competição indisponível (requer nível múltiplo de 15 ainda não disputado; nível atual: " + nivel + ").");
         }
-
-        if (integridade > 40 && bateria >= 50 && lubrificacao >= 50) {
-            mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.DISPUTAR).get(Atributo.EXPERIENCIA)));
-            mudarAtributo(Atributo.BATERIA, (modificadores.get(Atividade.DISPUTAR).get(Atributo.BATERIA)));
-            mudarAtributo(Atributo.LUBRIFICACAO, (modificadores.get(Atividade.DISPUTAR).get(Atributo.LUBRIFICACAO)));
-            mudarAtributo(Atributo.ESTABILIDADE, (modificadores.get(Atividade.DISPUTAR).get(Atributo.ESTABILIDADE)));
-            podeCompetir = false;
-            System.out.println("SUCESSO: " + nome + " disputou uma competiçao.");
-            podeCarregar = true;
-            return;
-        }
-
-        if (integridade <= 20) {
-            System.out.println("ERRO: Integridade menor ou igual a 20.");
+        if (integridade <= 40) {
+            throw new IllegalStateException("Integridade deve ser maior que 40 (atual: " + integridade + ").");
         }
         if (bateria < 50) {
-            System.out.println("ERRO: Bateria menor que 50.");
+            throw new IllegalStateException("Bateria insuficiente para competir (mínimo 50, atual: " + bateria + ").");
         }
         if (lubrificacao < 50) {
-            System.out.println("ERRO: Lubrificaçao menor que 50.");
+            throw new IllegalStateException("Lubrificação insuficiente para competir (mínimo 50, atual: " + lubrificacao + ").");
         }
 
-        System.out.println("Android incapaz de competir. Açao cancelada.");
+        mudarAtributo(Atributo.EXPERIENCIA, modificadores.get(Atividade.DISPUTAR).get(Atributo.EXPERIENCIA));
+        mudarAtributo(Atributo.BATERIA, modificadores.get(Atividade.DISPUTAR).get(Atributo.BATERIA));
+        mudarAtributo(Atributo.LUBRIFICACAO, modificadores.get(Atividade.DISPUTAR).get(Atributo.LUBRIFICACAO));
+        mudarAtributo(Atributo.ESTABILIDADE, modificadores.get(Atividade.DISPUTAR).get(Atributo.ESTABILIDADE));
+        podeCompetir = false;
+        podeCarregar = true;
+        System.out.println("SUCESSO: " + nome + " disputou uma competição.");
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Android outro = (Android) obj;
+        return idade == outro.idade
+                && nivel == outro.nivel
+                && experiencia == outro.experiencia
+                && bateria == outro.bateria
+                && lubrificacao == outro.lubrificacao
+                && estabilidade == outro.estabilidade
+                && java.util.Objects.equals(nome, outro.nome);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(getClass(), nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
 }
