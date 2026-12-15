@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
@@ -12,10 +8,6 @@ import java.util.Map;
 import java.util.Set;
 import com.smartdroides.habilidades.Holografico;
 
-/**
- *
- * @author matt
- */
 public class Holo extends Android implements Holografico {
 
     public Holo(String nome) {
