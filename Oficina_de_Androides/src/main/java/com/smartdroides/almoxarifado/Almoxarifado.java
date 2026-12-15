@@ -23,6 +23,13 @@ public class Almoxarifado {
         return estoque.get(insumo);
     }
     
+    public void definirQuantidade(Insumo insumo, int quantidade) {
+        if (quantidade < 0) {
+            throw new IllegalArgumentException("Quantidade não pode ser negativa.");
+        }
+        estoque.put(insumo, quantidade);
+    }
+    
     public void exibirEstoque() {
         System.out.println("\nEstoque de Insumos do Almoxarifado:");
         

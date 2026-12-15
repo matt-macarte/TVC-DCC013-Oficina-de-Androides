@@ -16,7 +16,12 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Tita extends Android implements AutoReparavel{
+public class Tita extends Android implements AutoReparavel {
+
+    public Tita(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade,
+                setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
+    }
 
     public Tita(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
@@ -53,13 +58,13 @@ public class Tita extends Android implements AutoReparavel{
 
         return mapa;
     }
-    
-    protected static Map<Atributo, Integer> setDesgasteTempo(){
+
+    protected static Map<Atributo, Integer> setDesgasteTempo() {
         Map<Atributo, Integer> desgaste = new HashMap<>();
         desgaste.put(Atributo.BATERIA, -5);
         desgaste.put(Atributo.LUBRIFICACAO, -4);
         desgaste.put(Atributo.ESTABILIDADE, -2);
-        
+
         return desgaste;
     }
 
@@ -79,12 +84,11 @@ public class Tita extends Android implements AutoReparavel{
 
     @Override
     public void executarAutoReparo() {
-        if(getAtributo(Atributo.INTEGRIDADE)!=0){
+        if (getAtributo(Atributo.INTEGRIDADE) != 0) {
             mudarAtributo(Atributo.LUBRIFICACAO, 30);
-            podeCarregar=true;
+            podeCarregar = true;
             System.out.println("auto reparou");
-        }
-        else {
+        } else {
             throw new IllegalStateException("ERRO: Androide desativado");
         }
     }

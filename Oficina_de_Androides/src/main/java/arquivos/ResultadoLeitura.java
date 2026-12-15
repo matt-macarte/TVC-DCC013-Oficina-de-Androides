@@ -1,32 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
 package arquivos;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
 public class ResultadoLeitura<T> {
 
-    private final List<T> itens = new ArrayList<>();
-    private final List<String> avisos = new ArrayList<>();
+    private final List<T> itens;
+    private final List<String> avisos;
+
+    public ResultadoLeitura(List<T> itens, List<String> avisos) {
+        this.itens = new ArrayList<>(itens);
+        this.avisos = new ArrayList<>(avisos);
+    }
 
     public static <T> ResultadoLeitura<T> falha(String aviso) {
-        ResultadoLeitura<T> resultado = new ResultadoLeitura<>();
-        resultado.adicionarAviso(aviso);
-        return resultado;
-    }
-
-    void adicionarItem(T item) {
-        itens.add(item);
-    }
-
-    void adicionarAviso(String aviso) {
-        avisos.add(aviso);
+        return new ResultadoLeitura<>(Collections.emptyList(), List.of(aviso));
     }
 
     public List<T> getItens() {

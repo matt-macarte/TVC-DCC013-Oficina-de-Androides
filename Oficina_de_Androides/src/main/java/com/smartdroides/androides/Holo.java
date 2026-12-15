@@ -19,7 +19,12 @@ import com.smartdroides.habilidades.Holografico;
 public class Holo extends Android implements Holografico {
 
     public Holo(String nome) {
-        super(nome, setModificadores(), setDesgasteTempo(), INSUMOS_COMP);
+        super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
+    }
+
+    public Holo(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade,
+                setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
     }
 
     private static Map<Atividade, Map<Atributo, Integer>> setModificadores() {
@@ -63,11 +68,14 @@ public class Holo extends Android implements Holografico {
         return desgaste;
     }
 
-    private static final Set<Insumo> INSUMOS_COMP = EnumSet.of(
-            Insumo.OLEO_SILICONE,
-            Insumo.LUBRIFICANTE_GRAFITE,
-            Insumo.KIT_MANUTENCAO
-    );
+    protected static Set<Insumo> setInsumosCompativeis() {
+        Set<Insumo> INSUMOS_COMP = EnumSet.of(
+                Insumo.OLEO_SILICONE,
+                Insumo.LUBRIFICANTE_GRAFITE,
+                Insumo.KIT_MANUTENCAO
+        );
+        return INSUMOS_COMP;
+    }
 
     @Override
     protected void subirNivel() {

@@ -18,6 +18,11 @@ import com.smartdroides.habilidades.Submersivel;
  */
 public class Nautilus extends Android implements Submersivel {
 
+    public Nautilus(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade,
+                setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
+    }
+
     public Nautilus(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
     }

@@ -5,18 +5,23 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
-import com.smartdroides.habilidades.AutoDidata;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import com.smartdroides.habilidades.Autodidata;
 
 /**
  *
  * @author matt
  */
 public class Sentinela extends Android {
+
+    public Sentinela(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade,
+                setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
+    }
 
     public Sentinela(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());

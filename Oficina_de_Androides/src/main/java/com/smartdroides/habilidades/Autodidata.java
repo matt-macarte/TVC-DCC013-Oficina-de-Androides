@@ -3,7 +3,7 @@ package com.smartdroides.habilidades;
 /**
  * @author hanna
  */
-public interface AutoDidata {
+public interface Autodidata {
     
     void aprenderPorReforco();
 }

@@ -5,19 +5,26 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
-import com.smartdroides.habilidades.AutoDidata;
 import com.smartdroides.habilidades.Voador;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import com.smartdroides.habilidades.Autodidata;
 
 /**
  *
  * @author matt
  */
-public class FalcaoOrbital extends Android implements Voador, AutoDidata {
+public class FalcaoOrbital extends Android implements Voador, Autodidata {
+
+    private int ultimaFaixaReforco = -1;
+
+    public FalcaoOrbital(String nome, int idade, int nivel, int experiencia, int bateria, int lubrificacao, int estabilidade) {
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade,
+                setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
+    }
 
     public FalcaoOrbital(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
@@ -80,8 +87,6 @@ public class FalcaoOrbital extends Android implements Voador, AutoDidata {
     @Override
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.BATERIA, 5);
-        if(getNivel() % 10 == 0)
-            aprenderPorReforco();
     }
 
     @Override
@@ -97,12 +102,20 @@ public class FalcaoOrbital extends Android implements Voador, AutoDidata {
 
     @Override
     public void aprenderPorReforco() {
-        if (getAtributo(Atributo.INTEGRIDADE) != 0) {
-            mudarAtributo(Atributo.EXPERIENCIA, 40);
-            podeCarregar = true;
-            System.out.println("SUCESSO:aprendeu por reforço");
-        } else {
+        if (getAtributo(Atributo.INTEGRIDADE) == 0) {
             throw new IllegalStateException("androide desativado");
         }
+
+        int faixaAtual = getNivel() / 10;
+
+        if (faixaAtual == ultimaFaixaReforco) {
+            throw new IllegalStateException("ERRO: Aprendizado por reforço já utilizado nesta faixa de nível ("
+                    + (faixaAtual * 10) + "–" + (faixaAtual * 10 + 9) + ").");
+        }
+
+        ultimaFaixaReforco = faixaAtual;
+        podeCarregar = true;
+
+        mudarAtributo(Atributo.EXPERIENCIA, 40);
     }
 }

@@ -1,100 +1,48 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
 package arquivos;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
 
+public class LeitorCsv<T> {
 
-public abstract class LeitorCsv<T> {
+    private final String separador;
 
-    public static final String SEPARADOR = ";";
-
-   
-    protected abstract int getNumeroColunas();
-
-    
-    protected abstract T converter(String[] campos) throws LinhaInvalidaException;
-
-    
-    protected void aoIniciar() {
+    public LeitorCsv() {
+        this(";");
     }
 
-   
-    public final ResultadoLeitura<T> ler(Path arquivo) throws IOException {
-        aoIniciar();
-        ResultadoLeitura<T> resultado = new ResultadoLeitura<>();
+    public LeitorCsv(String separador) {
+        this.separador = separador;
+    }
 
-       
-        try (BufferedReader leitor = new BufferedReader(
-                new InputStreamReader(Files.newInputStream(arquivo), StandardCharsets.UTF_8))) {
+    // Recebe o caminho e a função "mapeadora" (String[] -> T)
+    public ResultadoLeitura<T> ler(Path caminho, Function<String[], T> mapeador) throws IOException {
+        List<T> itensValidos = new ArrayList<>();
+        List<String> erros = new ArrayList<>();
 
-            String linha;
-            int numeroLinha = 0;
-            while ((linha = leitor.readLine()) != null) {
+        try (BufferedReader br = Files.newBufferedReader(caminho, StandardCharsets.UTF_8)) {
+            String linha = br.readLine(); // Pula a primeira linha (cabeçalho)
+            int numeroLinha = 1;
+
+            while ((linha = br.readLine()) != null) {
                 numeroLinha++;
-                if (numeroLinha == 1) {
-                    continue; 
-                    
-                }
-                if (linha.trim().isEmpty()) {
-                    continue; 
-                }
+                if (linha.isBlank()) continue;
+
                 try {
-                    String[] campos = separar(linha);
-                    if (campos.length != getNumeroColunas()) {
-                        throw new LinhaInvalidaException("quantidade de colunas incorreta (esperado "
-                                + getNumeroColunas() + ", encontrado " + campos.length + ")");
-                    }
-                    resultado.adicionarItem(converter(campos));
-                } catch (LinhaInvalidaException e) {
-                    resultado.adicionarAviso("Linha " + numeroLinha + " ignorada: " + e.getMessage()
-                            + "  -> \"" + linha + "\"");
+                    String[] colunas = linha.split(separador, -1);
+                    T objeto = mapeador.apply(colunas);
+                    itensValidos.add(objeto);
+                } catch (Exception e) {
+                    erros.add("Linha " + numeroLinha + " inválida: " + e.getMessage());
                 }
             }
         }
-        return resultado;
-    }
-
-    private static String[] separar(String linha) {
-        String[] campos = linha.split(SEPARADOR, -1);
-        for (int i = 0; i < campos.length; i++) {
-            campos[i] = campos[i].trim();
-        }
-        return campos;
-    }
-
-   
-    protected static int lerInteiro(String texto, String campo, int minimo, int maximo)
-            throws LinhaInvalidaException {
-        int valor;
-        try {
-            valor = Integer.parseInt(texto);
-        } catch (NumberFormatException e) {
-            throw new LinhaInvalidaException("campo '" + campo + "' não é um número inteiro válido: \""
-                    + texto + "\"");
-        }
-        if (valor < minimo || valor > maximo) {
-            throw new LinhaInvalidaException("campo '" + campo + "' fora dos limites (" + minimo + " a "
-                    + maximo + "): " + valor);
-        }
-        return valor;
-    }
-
-    
-    protected static <E extends Enum<E>> E lerEnum(Class<E> tipo, String texto, String campo)
-            throws LinhaInvalidaException {
-        try {
-            return Enum.valueOf(tipo, texto);
-        } catch (IllegalArgumentException e) {
-            throw new LinhaInvalidaException(campo + " desconhecido: \"" + texto + "\"");
-        }
+        return new ResultadoLeitura<>(itensValidos, erros);
     }
 }
