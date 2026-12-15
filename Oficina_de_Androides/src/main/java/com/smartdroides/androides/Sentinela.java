@@ -16,7 +16,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class Sentinela extends Android implements AutoDidata{
+public class Sentinela extends Android {
 
     public Sentinela(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
@@ -53,13 +53,13 @@ public class Sentinela extends Android implements AutoDidata{
 
         return mapa;
     }
-    
-    protected static Map<Atributo, Integer> setDesgasteTempo(){
+
+    protected static Map<Atributo, Integer> setDesgasteTempo() {
         Map<Atributo, Integer> desgaste = new HashMap<>();
         desgaste.put(Atributo.BATERIA, -5);
         desgaste.put(Atributo.LUBRIFICACAO, -4);
         desgaste.put(Atributo.ESTABILIDADE, -2);
-        
+
         return desgaste;
     }
 
@@ -76,8 +76,5 @@ public class Sentinela extends Android implements AutoDidata{
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.LUBRIFICACAO, 5);
     }
-    @Override
-    public void executarEspecial(){
-        
-    }
+
 }

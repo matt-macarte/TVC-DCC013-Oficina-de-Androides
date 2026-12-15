@@ -189,18 +189,20 @@ public abstract class Android {
     protected void mudarAtributo(Atributo atributo, Integer valor) {
         switch (atributo) {
             case Atributo.BATERIA -> {
-                if ((bateria += valor) >= 100) {
+                if ((bateria + valor) >= 100) {
                     bateria = 99;
-                } else if ((bateria += valor) < 0) {
+                } else if ((bateria + valor) < 0) {
                     bateria = 0;
                 } else {
                     bateria += valor;
                 }
             }
             case Atributo.EXPERIENCIA -> {
-                if (valor <= 0) {
+                if (nivel == 99 && experiencia + valor >= 100) {
+                    experiencia = 99;
+                } else if (valor <= 0) {
                     break;
-                } else if ((experiencia += valor) > 100) {
+                } else if ((experiencia + valor) >= 100) {
                     experiencia = experiencia + valor - 100;
                     atualizarFirmware();
                 } else {
@@ -208,18 +210,18 @@ public abstract class Android {
                 }
             }
             case Atributo.LUBRIFICACAO -> {
-                if ((lubrificacao += valor) >= 100) {
+                if ((lubrificacao + valor) >= 100) {
                     lubrificacao = 99;
-                } else if ((lubrificacao += valor) < 0) {
+                } else if ((lubrificacao + valor) < 0) {
                     lubrificacao = 0;
                 } else {
                     lubrificacao += valor;
                 }
             }
             case Atributo.ESTABILIDADE -> {
-                if ((estabilidade += valor) >= 100) {
+                if ((estabilidade + valor) >= 100) {
                     estabilidade = 99;
-                } else if ((estabilidade += valor) < 0) {
+                } else if ((estabilidade + valor) < 0) {
                     estabilidade = 0;
                 } else {
                     estabilidade += valor;
@@ -283,13 +285,13 @@ public abstract class Android {
     }
 
     private void atualizarFirmware() {
-        subirNivel();
+        nivel++;
         modificadoresNivel();
+        subirNivel();
+        podeCompetir = true;
     }
 
     // ATIVIDADES
-    public abstract void executarEspecial();
-
     public final void treinarNoCircuito() {
         if (integridade > 40 && bateria >= 20 && lubrificacao >= 20) {
             mudarAtributo(Atributo.EXPERIENCIA, (modificadores.get(Atividade.TREINAR).get(Atributo.EXPERIENCIA)));
@@ -393,7 +395,7 @@ public abstract class Android {
     }
 
     public final void disputarCompeticao() {
-        if (podeCompetir == false) {
+        if (podeCompetir == false || nivel % 15 != 0 || nivel == 0) {
             System.out.println("ERRO: Competiçao nao disponível.");
             return;
         }

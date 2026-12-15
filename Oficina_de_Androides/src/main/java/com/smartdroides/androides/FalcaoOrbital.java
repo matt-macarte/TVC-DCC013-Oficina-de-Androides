@@ -17,7 +17,7 @@ import java.util.Set;
  *
  * @author matt
  */
-public class FalcaoOrbital extends Android implements Voador, AutoDidata{
+public class FalcaoOrbital extends Android implements Voador, AutoDidata {
 
     public FalcaoOrbital(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
@@ -58,13 +58,13 @@ public class FalcaoOrbital extends Android implements Voador, AutoDidata{
 
         return mapa;
     }
-    
-    protected static Map<Atributo, Integer> setDesgasteTempo(){
+
+    protected static Map<Atributo, Integer> setDesgasteTempo() {
         Map<Atributo, Integer> desgaste = new HashMap<>();
         desgaste.put(Atributo.BATERIA, -5);
         desgaste.put(Atributo.LUBRIFICACAO, -4);
         desgaste.put(Atributo.ESTABILIDADE, -2);
-        
+
         return desgaste;
     }
 
@@ -80,19 +80,29 @@ public class FalcaoOrbital extends Android implements Voador, AutoDidata{
     @Override
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.BATERIA, 5);
+        if(getNivel() % 10 == 0)
+            aprenderPorReforco();
     }
 
     @Override
-    public void executarEspecial() {
-
-    public void aprenderPorReforco() {
-        if(getAtributo(Atributo.INTEGRIDADE)!=0){
-            mudarAtributo(Atributo.LUBRIFICACAO, valor());
-            podeCarregar=true;
-            System.out.println("aprendeu por reforço");
+    public void voar() {
+        if (getAtributo(Atributo.INTEGRIDADE) != 0) {
+            mudarAtributo(Atributo.ESTABILIDADE, 10);
+            podeCarregar = true;
+            System.out.println(getNome() + " voou com sucesso");
+        } else {
+            throw new IllegalStateException("ERRO: Androide desativado");
         }
-        else{
-            System.out.println("androide desativado");
+    }
+
+    @Override
+    public void aprenderPorReforco() {
+        if (getAtributo(Atributo.INTEGRIDADE) != 0) {
+            mudarAtributo(Atributo.EXPERIENCIA, 40);
+            podeCarregar = true;
+            System.out.println("SUCESSO:aprendeu por reforço");
+        } else {
+            throw new IllegalStateException("androide desativado");
         }
     }
 }

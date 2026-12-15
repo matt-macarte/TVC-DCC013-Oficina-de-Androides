@@ -3,9 +3,6 @@ package com.smartdroides.habilidades;
 /**
  * @author hanna
  */
-public interface Submersivel {
-    default int valor(){  
-        return 10; 
-    }
+public interface Holografico {
     void projetarHolograma();
 }

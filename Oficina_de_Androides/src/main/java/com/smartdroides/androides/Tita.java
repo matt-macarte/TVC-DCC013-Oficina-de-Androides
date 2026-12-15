@@ -80,15 +80,13 @@ public class Tita extends Android implements AutoReparavel{
     @Override
     public void executarAutoReparo() {
         if(getAtributo(Atributo.INTEGRIDADE)!=0){
-            mudarAtributo(Atributo.LUBRIFICACAO, valor());
+            mudarAtributo(Atributo.LUBRIFICACAO, 30);
             podeCarregar=true;
             System.out.println("auto reparou");
         }
-        else{
-            System.out.println("androide desativado");
+        else {
+            throw new IllegalStateException("ERRO: Androide desativado");
         }
-    @Override
-    public void executarEspecial(){
-        
     }
+
 }

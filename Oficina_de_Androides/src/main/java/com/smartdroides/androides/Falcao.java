@@ -66,13 +66,13 @@ public class Falcao extends Android implements Voador {
         );
         return INSUMOS_COMP;
     }
-    
-    protected static Map<Atributo, Integer> setDesgasteTempo(){
+
+    protected static Map<Atributo, Integer> setDesgasteTempo() {
         Map<Atributo, Integer> desgaste = new HashMap<>();
         desgaste.put(Atributo.BATERIA, -5);
         desgaste.put(Atributo.LUBRIFICACAO, -4);
         desgaste.put(Atributo.ESTABILIDADE, -2);
-        
+
         return desgaste;
     }
 
@@ -80,21 +80,15 @@ public class Falcao extends Android implements Voador {
     protected void subirNivel() {
         super.mudarAtributo(Android.Atributo.BATERIA, 5);
     }
-    
-    @Override
-    public void executarEspecial(){
-        
-    }
 
     @Override
     public void voar() {
-        if(getAtributo(Atributo.INTEGRIDADE)!=0){
-            mudarAtributo(Atributo.ESTABILIDADE, valor());
-            podeCarregar=true;
-            System.out.println("voou");
-        }
-        else{
-            System.out.println("androide desativado");
+        if (getAtributo(Atributo.INTEGRIDADE) != 0) {
+            mudarAtributo(Atributo.ESTABILIDADE, 10);
+            podeCarregar = true;
+            System.out.println(getNome() + " voou com sucesso");
+        } else {
+            throw new IllegalStateException("ERRO: Androide desativado");
         }
     }
 }

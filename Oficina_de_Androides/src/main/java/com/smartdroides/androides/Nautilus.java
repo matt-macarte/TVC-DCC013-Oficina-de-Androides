@@ -5,18 +5,18 @@
 package com.smartdroides.androides;
 
 import com.smartdroides.almoxarifado.Insumo;
-import com.smartdroides.habilidades.Submersivel;
 
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import com.smartdroides.habilidades.Submersivel;
 
 /**
  *
  * @author matt
  */
-public class Nautilus extends Android implements Submersivel{
+public class Nautilus extends Android implements Submersivel {
 
     public Nautilus(String nome) {
         super(nome, setModificadores(), setDesgasteTempo(), setInsumosCompativeis());
@@ -53,13 +53,13 @@ public class Nautilus extends Android implements Submersivel{
 
         return mapa;
     }
-    
-    protected static Map<Atributo, Integer> setDesgasteTempo(){
+
+    protected static Map<Atributo, Integer> setDesgasteTempo() {
         Map<Atributo, Integer> desgaste = new HashMap<>();
         desgaste.put(Atributo.BATERIA, -4);
         desgaste.put(Atributo.LUBRIFICACAO, -3);
         desgaste.put(Atributo.ESTABILIDADE, -2);
-        
+
         return desgaste;
     }
 
@@ -78,19 +78,15 @@ public class Nautilus extends Android implements Submersivel{
         super.mudarAtributo(Android.Atributo.BATERIA, 3);
         super.mudarAtributo(Android.Atributo.ESTABILIDADE, 3);
     }
-    @Override
-    public void executarEspecial(){
-        
 
     @Override
     public void submergir() {
-        if(getAtributo(Atributo.INTEGRIDADE)!=0){
-            mudarAtributo(Atributo.ESTABILIDADE, valor());
-            podeCarregar=true;
+        if (getAtributo(Atributo.INTEGRIDADE) != 0) {
+            mudarAtributo(Atributo.ESTABILIDADE, 10);
+            podeCarregar = true;
             System.out.println("submergiu");
-        }
-        else{
-            System.out.println("androide desativado");
+        } else {
+            throw new IllegalStateException("ERRO: Androide desativado");
         }
     }
 }
